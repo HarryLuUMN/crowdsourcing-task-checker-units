@@ -102,4 +102,3 @@ Choose one category to inspect its monthly sales. Comparing its observations hel
 
 Which observations exceed your chosen threshold? Highlight those observations while keeping the category's other records visible. The highlighted count and total summarize those observations.
 ```
-
