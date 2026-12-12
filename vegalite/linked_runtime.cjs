@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const {checkBrushPersistence} = require('./selection_state.cjs');
 const input = JSON.parse(fs.readFileSync(0, 'utf8'));
 const sandbox = {console:{log(){},warn(){},error(){}}, setTimeout, clearTimeout, structuredClone};
 vm.createContext(sandbox);
@@ -87,7 +88,10 @@ function visibleMark(item){
   return (item.opacity??1)>0&&(fill>0||stroke>0);
 }
 (async()=>{
-  const spec=plain(input.spec);suppliedData(spec);add('supplied-data','Supplied sales dataset',true,'');collect(spec);
+  const spec=plain(input.spec);
+  try { suppliedData(spec); }
+  catch(error) { add('supplied-data','Supplied sales dataset',false,error.message);return; }
+  add('supplied-data','Supplied sales dataset',true,'');collect(spec);
   if(input.mode==='easy'){
     const compiled=vegaLite.compile(spec).spec;
     view=new vega.View(vega.parse(compiled),{renderer:'none',loader:{load:()=>Promise.reject(Error('External resources are disabled.'))}});
@@ -168,7 +172,8 @@ function visibleMark(item){
     // reject mean, pre-brush aggregation, duplicate categories and stale bars.
     if(!same(observed,[...totals]))fail('totals','Sum sales by category after both filters, including empty results.');
     const stored=plain(view.data(storeName));
-    if(!same(stored.map(item=>item.values[0]),range?[range]:[]))fail('persistence','Threshold changes must preserve the selected month range.');
+    const persistence=checkBrushPersistence(stored,range);
+    if(!persistence.passed)fail('persistence',persistence.message);
     cases++;
   }
   assertState(120,null);

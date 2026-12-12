@@ -2,8 +2,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const platform = path.resolve(process.argv[2] || path.join(__dirname, '../../crowdsource-code-platform'));
-const answers = path.resolve(process.argv[3] || path.join(__dirname, '../../crowdsourcing-task-8q-example-answers'));
+const platform = path.resolve(process.argv[2] || process.env.CROWDCODE_PLATFORM_ROOT || path.join(__dirname, '../../crowdsource-code-platform'));
+const answers = path.resolve(process.argv[3] || path.join(__dirname, 'fixtures'));
 const compile = require(path.join(platform, 'node_modules/idyll-compiler'));
 const easyChecker = require('../idyll/task1_checker.cjs').check;
 const hardChecker = require('../idyll/task2_checker.cjs').check;

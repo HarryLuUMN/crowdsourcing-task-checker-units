@@ -1,0 +1,20 @@
+[
+  {"month":"2025-01-01","category":"Books","sales":120},
+  {"month":"2025-02-01","category":"Books","sales":145},
+  {"month":"2025-03-01","category":"Books","sales":130},
+  {"month":"2025-04-01","category":"Books","sales":170},
+  {"month":"2025-05-01","category":"Books","sales":185},
+  {"month":"2025-06-01","category":"Books","sales":200},
+  {"month":"2025-01-01","category":"Games","sales":90},
+  {"month":"2025-02-01","category":"Games","sales":110},
+  {"month":"2025-03-01","category":"Games","sales":150},
+  {"month":"2025-04-01","category":"Games","sales":140},
+  {"month":"2025-05-01","category":"Games","sales":175},
+  {"month":"2025-06-01","category":"Games","sales":190},
+  {"month":"2025-01-01","category":"Music","sales":100},
+  {"month":"2025-02-01","category":"Music","sales":95},
+  {"month":"2025-03-01","category":"Music","sales":115},
+  {"month":"2025-04-01","category":"Music","sales":125},
+  {"month":"2025-05-01","category":"Music","sales":120},
+  {"month":"2025-06-01","category":"Music","sales":145}
+]

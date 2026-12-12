@@ -1,0 +1,56 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Python: debug selected Test Explorer case",
+      "type": "debugpy",
+      "request": "launch",
+      "purpose": ["debug-test"],
+      "justMyCode": false,
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "Python: debug criterion pair",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/test_criteria.py",
+      "args": ["--task", "${input:taskId}", "--criterion", "${input:criterionId}"],
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env",
+      "justMyCode": false,
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Node: debug one Idyll criterion scenario",
+      "type": "node",
+      "request": "launch",
+      "runtimeArgs": ["--test", "--test-name-pattern", "${input:idyllCase}"],
+      "program": "${workspaceFolder}/tests/idyll_criteria.cjs",
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "integratedTerminal",
+      "autoAttachChildProcesses": true,
+      "skipFiles": ["<node_internals>/**"]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "taskId",
+      "type": "pickString",
+      "description": "Task whose criterion pair you want to step through",
+      "options": ["vega-lite-bar-v1", "vega-lite-linked-sales-v1", "penrose-nested-v1", "penrose-regions-v1", "idyll-calculator-v2", "idyll-scroll-story-v1"]
+    },
+    {
+      "id": "criterionId",
+      "type": "promptString",
+      "description": "Exact criterion ID from criteria.json (for example: titles)",
+      "default": "titles"
+    },
+    {
+      "id": "idyllCase",
+      "type": "promptString",
+      "description": "Exact native case regex: ^easy/controls/pass$ or ^hard/chart-stages/fail$",
+      "default": "^easy/controls/pass$"
+    }
+  ]
+}
