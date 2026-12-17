@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const platform = path.resolve(process.env.CROWDCODE_PLATFORM_ROOT || path.join(__dirname, '../../crowdsource-code-platform'));
+const platform = path.resolve(process.env.CROWDCODE_PLATFORM_ROOT || path.join(__dirname, '..'));
 const compile = require(path.join(platform, 'node_modules/idyll-compiler'));
 const fixtures = path.join(__dirname, 'fixtures/idyll');
 const sources = {

@@ -11,7 +11,7 @@ import sys
 
 REPO = Path(__file__).resolve().parents[1]
 FIXTURES = Path(__file__).with_name("fixtures") / "penrose"
-PLATFORM = Path(os.environ.get("CROWDCODE_PLATFORM_ROOT", REPO.parent / "crowdsource-code-platform")).resolve()
+PLATFORM = Path(os.environ.get("CROWDCODE_PLATFORM_ROOT", REPO)).resolve()
 PACKAGE = "penrose_criterion_package"
 
 

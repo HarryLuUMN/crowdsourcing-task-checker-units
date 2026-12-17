@@ -2,12 +2,20 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "name": "Python: debug current answer",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_checker.py",
+      "args": ["--task-id", "${input:taskId}", "--source", "${file}", "--summary"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
       "name": "Python: debug selected Test Explorer case",
       "type": "debugpy",
       "request": "launch",
       "purpose": ["debug-test"],
-      "justMyCode": false,
-      "envFile": "${workspaceFolder}/.env"
+      "justMyCode": false
     },
     {
       "name": "Python: debug criterion pair",
@@ -16,7 +24,6 @@
       "program": "${workspaceFolder}/scripts/test_criteria.py",
       "args": ["--task", "${input:taskId}", "--criterion", "${input:criterionId}"],
       "cwd": "${workspaceFolder}",
-      "envFile": "${workspaceFolder}/.env",
       "justMyCode": false,
       "console": "integratedTerminal"
     },
@@ -27,7 +34,6 @@
       "runtimeArgs": ["--test", "--test-name-pattern", "${input:idyllCase}"],
       "program": "${workspaceFolder}/tests/idyll_criteria.cjs",
       "cwd": "${workspaceFolder}",
-      "envFile": "${workspaceFolder}/.env",
       "console": "integratedTerminal",
       "autoAttachChildProcesses": true,
       "skipFiles": ["<node_internals>/**"]
@@ -37,8 +43,15 @@
     {
       "id": "taskId",
       "type": "pickString",
-      "description": "Task whose criterion pair you want to step through",
-      "options": ["vega-lite-bar-v1", "vega-lite-linked-sales-v1", "penrose-nested-v1", "penrose-regions-v1", "idyll-calculator-v2", "idyll-scroll-story-v1"]
+      "description": "Which task are you checking?",
+      "options": [
+        { "label": "Vega-Lite Easy — Category Sales Bar Chart", "value": "vega-lite-bar-v1" },
+        { "label": "Vega-Lite Hard — Linked Sales Explorer", "value": "vega-lite-linked-sales-v1" },
+        { "label": "Penrose Easy — Nested Sets", "value": "penrose-nested-v1" },
+        { "label": "Penrose Hard — Region Diagram", "value": "penrose-regions-v1" },
+        { "label": "Idyll Easy — Quantity and Price Calculator", "value": "idyll-calculator-v2" },
+        { "label": "Idyll Hard — Scroll-Driven Sales Story", "value": "idyll-scroll-story-v1" }
+      ]
     },
     {
       "id": "criterionId",

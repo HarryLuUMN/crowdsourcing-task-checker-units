@@ -10,8 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from run_checker import check_source
 
-PLATFORM = Path(os.environ.get("CROWDCODE_PLATFORM_ROOT") or os.environ.get("CROWDCODE_PLATFORM")
-                or ROOT.parent / "crowdsource-code-platform")
+PLATFORM = Path(os.environ.get("CROWDCODE_PLATFORM_ROOT") or os.environ.get("CROWDCODE_PLATFORM") or ROOT)
 ANSWERS = ROOT / "tests/fixtures/vegalite"
 
 

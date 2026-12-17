@@ -1,0 +1,14 @@
+{
+  "name": "crowdcode-task-checkers",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@penrose/core": "3.3.1",
+    "acorn": "7.4.1",
+    "d3-format": "1.4.5",
+    "idyll-compiler": "4.0.26",
+    "jsdom": "26.1.0"
+  }
+}

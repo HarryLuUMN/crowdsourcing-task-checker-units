@@ -11,7 +11,7 @@ def observe(spec, platform, mode):
     if not platform:
         platform = os.environ.get("CROWDCODE_PLATFORM_ROOT")
     if not platform:
-        platform = Path(__file__).resolve().parents[2] / "crowdsource-code-platform"
+        platform = Path(__file__).resolve().parents[1]
 
     runtime_script = Path(__file__).with_name("linked_runtime.cjs")
     request = {

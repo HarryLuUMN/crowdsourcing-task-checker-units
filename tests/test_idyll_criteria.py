@@ -21,7 +21,7 @@ class IdyllCriterionTests(unittest.TestCase):
     """Run one exact node:test case for each visible Python test method."""
 
     def run_node_criterion(self, case_name):
-        platform = Path(os.environ.get("CROWDCODE_PLATFORM_ROOT", ROOT.parent / "crowdsource-code-platform")).resolve()
+        platform = Path(os.environ.get("CROWDCODE_PLATFORM_ROOT", ROOT)).resolve()
         environment = dict(os.environ)
         environment["CROWDCODE_PLATFORM_ROOT"] = str(platform)
         environment["NODE_PATH"] = os.pathsep.join(filter(None, [str(platform / "node_modules"), environment.get("NODE_PATH")]))

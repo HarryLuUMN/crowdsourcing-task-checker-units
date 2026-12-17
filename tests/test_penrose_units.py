@@ -11,7 +11,7 @@ import unittest
 
 
 REPO = Path(__file__).resolve().parents[1]
-PLATFORM = Path(os.environ.get("CROWDCODE_PLATFORM_ROOT", REPO.parent / "crowdsource-code-platform")).resolve()
+PLATFORM = Path(os.environ.get("CROWDCODE_PLATFORM_ROOT", REPO)).resolve()
 ANSWERS = Path(os.environ.get("EXAMPLE_ANSWERS_ROOT", REPO / "tests/fixtures")).resolve()
 PACKAGE = "penrose_checker_test_package"
 if PACKAGE not in sys.modules:

@@ -1,7 +1,7 @@
 """Exercise the public adapter with the real platform compilers and local answers.
 
 No running server, task-catalog edit, or example-answer checkout is required.
-CROWDCODE_PLATFORM selects an existing checkout with its Node dependencies.
+Set CROWDCODE_PLATFORM_ROOT to test an external platform checkout instead.
 """
 
 import copy
@@ -16,8 +16,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 PLATFORM = Path(os.environ.get("CROWDCODE_PLATFORM_ROOT")
-                or os.environ.get("CROWDCODE_PLATFORM")
-                or ROOT.parent / "crowdsource-code-platform").resolve()
+                or os.environ.get("CROWDCODE_PLATFORM") or ROOT).resolve()
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(PLATFORM))
 from dsl_runtime import evaluate_runtime

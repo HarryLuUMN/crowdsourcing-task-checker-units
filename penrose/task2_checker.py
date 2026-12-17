@@ -784,7 +784,7 @@ def _source_evidence(source, platform):
         root = platform_folder.resolve()
     else:
         absolute_checker_file = checker_file.resolve()
-        root = absolute_checker_file.parents[2] / "crowdsource-code-platform"
+        root = absolute_checker_file.parents[1]
 
     try:
         parser_input = json.dumps({"source": source, "platform": str(root)})

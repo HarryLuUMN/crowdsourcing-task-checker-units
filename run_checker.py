@@ -14,7 +14,7 @@ except ImportError:
                              _platform_root, _summarize, _task_entry, check_task)
 
 
-def check_source(task_id, source, platform):
+def check_source(task_id, source, platform=None):
     platform = _platform_root(platform)
     task, relative, checker_path = _task_entry(task_id)
     compiled = False
@@ -43,14 +43,30 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--task-id", required=True)
     parser.add_argument("--source", required=True, help="UTF-8 answer file, or - for stdin")
-    parser.add_argument("--platform", type=Path, default=ROOT.parent / "crowdsource-code-platform")
+    parser.add_argument("--platform", type=Path, help="Optional external CrowdCode runtime")
+    parser.add_argument("--summary", action="store_true", help="Show the score and failed checks instead of JSON")
     args = parser.parse_args()
-    source = sys.stdin.read() if args.source == "-" else Path(args.source).read_text()
+    try:
+        if args.source == "-":
+            source = sys.stdin.read()
+        else:
+            source = Path(args.source).read_text(encoding="utf-8-sig")
+    except (OSError, UnicodeError) as error:
+        parser.error(f"Cannot read {args.source} as a UTF-8 answer file. {error}")
     try:
         result = check_source(args.task_id, source, args.platform)
     except ValueError as error:
         parser.error(str(error))
-    print(json.dumps(result, indent=2))
+    if args.summary:
+        status = "FAIL"
+        if result["passed"]:
+            status = "PASS"
+        print(f"{status}  {result['passed_count']}/{result['total_count']} checks passed  {args.task_id}  {args.source}")
+        for check in result["tests"]:
+            if not check["passed"]:
+                print(f"  [{check['id']}] {check['message']}")
+    else:
+        print(json.dumps(result, indent=2))
     return 0 if result["passed"] else 1
 
 

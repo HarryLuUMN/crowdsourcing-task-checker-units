@@ -22,7 +22,7 @@ CHECK_ERRORS = (ValueError, TypeError, KeyError, AttributeError, IndexError,
 def _platform_root(platform=None):
     return Path(platform or os.environ.get("CROWDCODE_PLATFORM_ROOT")
                 or os.environ.get("CROWDCODE_PLATFORM")
-                or ROOT.parent / "crowdsource-code-platform").resolve()
+                or ROOT).resolve()
 
 
 def _task_entry(task_id):
@@ -38,7 +38,7 @@ def _task_entry(task_id):
 
 
 def _node(script, payload, platform, *arguments):
-    # Reuse the application's pinned Node dependencies, without installing more.
+    # Resolve dependencies from the chosen runtime even when launched outside the repo.
     environment = {**os.environ, "NODE_PATH": str(platform / "node_modules")}
     child = subprocess.run(
         ["node", "--max-old-space-size=256", str(script), *map(str, arguments)],

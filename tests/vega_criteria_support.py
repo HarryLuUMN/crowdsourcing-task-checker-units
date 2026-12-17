@@ -7,7 +7,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "tests" / "fixtures" / "vegalite"
 PLATFORM = Path(os.environ.get("CROWDCODE_PLATFORM_ROOT",
-                               os.environ.get("CROWDCODE_PLATFORM", ROOT.parent / "crowdsource-code-platform"))).resolve()
+                               os.environ.get("CROWDCODE_PLATFORM", ROOT))).resolve()
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(PLATFORM))
 from run_checker import _load_checker
