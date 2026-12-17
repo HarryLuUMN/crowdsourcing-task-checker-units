@@ -1,7 +1,7 @@
 {
   "complete_inventory": true,
-  "criteria_count": 70,
-  "tests_run": 140,
+  "criteria_count": 144,
+  "tests_run": 288,
   "passed": true,
   "cases": [
     {
@@ -20,6 +20,62 @@
     },
     {
       "task_id": "idyll-calculator-v2",
+      "criterion_id": "display-price",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_display_price_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "display-price",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_display_price_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "display-quantity",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_display_quantity_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "display-quantity",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_display_quantity_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "independent-price",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_independent_price_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "independent-price",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_independent_price_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "independent-quantity",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_independent_quantity_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "independent-quantity",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_independent_quantity_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
       "criterion_id": "placement",
       "scenario": "fail",
       "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_placement_fail",
@@ -34,16 +90,170 @@
     },
     {
       "task_id": "idyll-calculator-v2",
-      "criterion_id": "reactive-declarations",
+      "criterion_id": "price-max",
       "scenario": "fail",
-      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_reactive_declarations_fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_price_max_fail",
       "status": "passed"
     },
     {
       "task_id": "idyll-calculator-v2",
-      "criterion_id": "reactive-declarations",
+      "criterion_id": "price-max",
       "scenario": "pass",
-      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_reactive_declarations_pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_price_max_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "price-min",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_price_min_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "price-min",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_price_min_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "price-placement",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_price_placement_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "price-placement",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_price_placement_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "price-step",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_price_step_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "price-step",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_price_step_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "price-updates-total",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_price_updates_total_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "price-updates-total",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_price_updates_total_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "price-value",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_price_value_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "price-value",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_price_value_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "program",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_program_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "program",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_program_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "quantity-max",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_quantity_max_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "quantity-max",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_quantity_max_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "quantity-min",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_quantity_min_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "quantity-min",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_quantity_min_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "quantity-step",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_quantity_step_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "quantity-step",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_quantity_step_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "quantity-updates-total",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_quantity_updates_total_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "quantity-updates-total",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_quantity_updates_total_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "quantity-value",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_quantity_value_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-calculator-v2",
+      "criterion_id": "quantity-value",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_quantity_value_pass",
       "status": "passed"
     },
     {
@@ -62,16 +272,86 @@
     },
     {
       "task_id": "idyll-calculator-v2",
-      "criterion_id": "visible-controls",
+      "criterion_id": "zero-total",
       "scenario": "fail",
-      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_visible_controls_fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_zero_total_fail",
       "status": "passed"
     },
     {
       "task_id": "idyll-calculator-v2",
-      "criterion_id": "visible-controls",
+      "criterion_id": "zero-total",
       "scenario": "pass",
-      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_visible_controls_pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_easy_zero_total_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "above-target",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_above_target_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "above-target",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_above_target_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "below-target",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_below_target_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "below-target",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_below_target_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "categories",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_categories_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "categories",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_categories_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "change-category",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_change_category_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "change-category",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_change_category_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "change-target",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_change_target_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "change-target",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_change_target_pass",
       "status": "passed"
     },
     {
@@ -90,6 +370,20 @@
     },
     {
       "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "colors",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_colors_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "colors",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_colors_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
       "criterion_id": "controls",
       "scenario": "fail",
       "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_controls_fail",
@@ -100,6 +394,34 @@
       "criterion_id": "controls",
       "scenario": "pass",
       "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_controls_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "default-category",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_default_category_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "default-category",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_default_category_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "default-target",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_default_target_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "default-target",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_default_target_pass",
       "status": "passed"
     },
     {
@@ -118,6 +440,76 @@
     },
     {
       "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "focus-category",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_focus_category_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "focus-category",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_focus_category_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "focus-highlights",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_focus_highlights_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "focus-highlights",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_focus_highlights_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "focus-months",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_focus_months_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "focus-months",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_focus_months_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "hide-message",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_hide_message_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "hide-message",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_hide_message_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "highlight-count",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_highlight_count_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "highlight-count",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_highlight_count_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
       "criterion_id": "highlight-summary",
       "scenario": "fail",
       "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_highlight_summary_fail",
@@ -128,6 +520,34 @@
       "criterion_id": "highlight-summary",
       "scenario": "pass",
       "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_highlight_summary_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "keep-category",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_keep_category_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "keep-category",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_keep_category_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "keep-target",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_keep_target_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "keep-target",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_keep_target_pass",
       "status": "passed"
     },
     {
@@ -146,16 +566,170 @@
     },
     {
       "task_id": "idyll-scroll-story-v1",
-      "criterion_id": "reactive-declarations",
+      "criterion_id": "max-target",
       "scenario": "fail",
-      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_reactive_declarations_fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_max_target_fail",
       "status": "passed"
     },
     {
       "task_id": "idyll-scroll-story-v1",
-      "criterion_id": "reactive-declarations",
+      "criterion_id": "max-target",
       "scenario": "pass",
-      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_reactive_declarations_pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_max_target_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "min-target",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_min_target_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "min-target",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_min_target_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "monthly-sales",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_monthly_sales_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "monthly-sales",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_monthly_sales_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "overview-categories",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_overview_categories_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "overview-categories",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_overview_categories_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "overview-highlights",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_overview_highlights_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "overview-highlights",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_overview_highlights_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "overview-months",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_overview_months_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "overview-months",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_overview_months_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "pinned-chart",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_pinned_chart_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "pinned-chart",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_pinned_chart_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "program",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_program_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "program",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_program_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "scroll-back",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_scroll_back_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "scroll-back",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_scroll_back_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "scroll-category",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_scroll_category_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "scroll-category",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_scroll_category_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "scroll-forward",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_scroll_forward_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "scroll-forward",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_scroll_forward_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "scroll-target",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_scroll_target_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "scroll-target",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_scroll_target_pass",
       "status": "passed"
     },
     {
@@ -174,44 +748,184 @@
     },
     {
       "task_id": "idyll-scroll-story-v1",
-      "criterion_id": "state-preservation",
+      "criterion_id": "target-step",
       "scenario": "fail",
-      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_state_preservation_fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_target_step_fail",
       "status": "passed"
     },
     {
       "task_id": "idyll-scroll-story-v1",
-      "criterion_id": "state-preservation",
+      "criterion_id": "target-step",
       "scenario": "pass",
-      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_state_preservation_pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_target_step_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "threshold-category",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_threshold_category_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "threshold-category",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_threshold_category_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "threshold-count",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_threshold_count_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "threshold-count",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_threshold_count_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "threshold-message",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_threshold_message_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "threshold-message",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_threshold_message_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "threshold-months",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_threshold_months_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "threshold-months",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_threshold_months_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "threshold-total",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_threshold_total_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "threshold-total",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_threshold_total_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "zero-count",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_zero_count_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "zero-count",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_zero_count_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "zero-total",
+      "scenario": "fail",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_zero_total_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "idyll-scroll-story-v1",
+      "criterion_id": "zero-total",
+      "scenario": "pass",
+      "test": "test_idyll_criteria.IdyllCriterionTests.test_hard_zero_total_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-nested-v1",
       "criterion_id": "Subset-A-B",
       "scenario": "fail",
-      "test": "test_penrose_criteria.EasyPenroseCriteria.test_subset_a_b_fail",
+      "test": "test_penrose_criteria.EasyPenroseCriteria.test_classroom_inside_grade_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-nested-v1",
       "criterion_id": "Subset-A-B",
       "scenario": "pass",
-      "test": "test_penrose_criteria.EasyPenroseCriteria.test_subset_a_b_pass",
+      "test": "test_penrose_criteria.EasyPenroseCriteria.test_classroom_inside_grade_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-nested-v1",
       "criterion_id": "Subset-B-C",
       "scenario": "fail",
-      "test": "test_penrose_criteria.EasyPenroseCriteria.test_subset_b_c_fail",
+      "test": "test_penrose_criteria.EasyPenroseCriteria.test_grade_inside_school_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-nested-v1",
       "criterion_id": "Subset-B-C",
       "scenario": "pass",
-      "test": "test_penrose_criteria.EasyPenroseCriteria.test_subset_b_c_pass",
+      "test": "test_penrose_criteria.EasyPenroseCriteria.test_grade_inside_school_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "penrose-nested-v1",
+      "criterion_id": "circle-A",
+      "scenario": "fail",
+      "test": "test_penrose_criteria.EasyPenroseCriteria.test_classroom_circle_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "penrose-nested-v1",
+      "criterion_id": "circle-A",
+      "scenario": "pass",
+      "test": "test_penrose_criteria.EasyPenroseCriteria.test_classroom_circle_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "penrose-nested-v1",
+      "criterion_id": "circle-B",
+      "scenario": "fail",
+      "test": "test_penrose_criteria.EasyPenroseCriteria.test_grade_circle_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "penrose-nested-v1",
+      "criterion_id": "circle-B",
+      "scenario": "pass",
+      "test": "test_penrose_criteria.EasyPenroseCriteria.test_grade_circle_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "penrose-nested-v1",
+      "criterion_id": "circle-C",
+      "scenario": "fail",
+      "test": "test_penrose_criteria.EasyPenroseCriteria.test_school_circle_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "penrose-nested-v1",
+      "criterion_id": "circle-C",
+      "scenario": "pass",
+      "test": "test_penrose_criteria.EasyPenroseCriteria.test_school_circle_pass",
       "status": "passed"
     },
     {
@@ -230,380 +944,366 @@
     },
     {
       "task_id": "penrose-nested-v1",
-      "criterion_id": "consistent-relations",
+      "criterion_id": "label-A",
       "scenario": "fail",
-      "test": "test_penrose_criteria.EasyPenroseCriteria.test_consistent_relations_fail",
+      "test": "test_penrose_criteria.EasyPenroseCriteria.test_classroom_label_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-nested-v1",
-      "criterion_id": "consistent-relations",
+      "criterion_id": "label-A",
       "scenario": "pass",
-      "test": "test_penrose_criteria.EasyPenroseCriteria.test_consistent_relations_pass",
+      "test": "test_penrose_criteria.EasyPenroseCriteria.test_classroom_label_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-nested-v1",
-      "criterion_id": "labels",
+      "criterion_id": "label-B",
       "scenario": "fail",
-      "test": "test_penrose_criteria.EasyPenroseCriteria.test_labels_fail",
+      "test": "test_penrose_criteria.EasyPenroseCriteria.test_grade_label_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-nested-v1",
-      "criterion_id": "labels",
+      "criterion_id": "label-B",
       "scenario": "pass",
-      "test": "test_penrose_criteria.EasyPenroseCriteria.test_labels_pass",
+      "test": "test_penrose_criteria.EasyPenroseCriteria.test_grade_label_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-nested-v1",
-      "criterion_id": "object-set",
+      "criterion_id": "label-C",
       "scenario": "fail",
-      "test": "test_penrose_criteria.EasyPenroseCriteria.test_object_set_fail",
+      "test": "test_penrose_criteria.EasyPenroseCriteria.test_school_label_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-nested-v1",
-      "criterion_id": "object-set",
+      "criterion_id": "label-C",
       "scenario": "pass",
-      "test": "test_penrose_criteria.EasyPenroseCriteria.test_object_set_pass",
-      "status": "passed"
-    },
-    {
-      "task_id": "penrose-nested-v1",
-      "criterion_id": "objects",
-      "scenario": "fail",
-      "test": "test_penrose_criteria.EasyPenroseCriteria.test_objects_fail",
-      "status": "passed"
-    },
-    {
-      "task_id": "penrose-nested-v1",
-      "criterion_id": "objects",
-      "scenario": "pass",
-      "test": "test_penrose_criteria.EasyPenroseCriteria.test_objects_pass",
-      "status": "passed"
-    },
-    {
-      "task_id": "penrose-nested-v1",
-      "criterion_id": "visible-labels",
-      "scenario": "fail",
-      "test": "test_penrose_criteria.EasyPenroseCriteria.test_visible_labels_fail",
-      "status": "passed"
-    },
-    {
-      "task_id": "penrose-nested-v1",
-      "criterion_id": "visible-labels",
-      "scenario": "pass",
-      "test": "test_penrose_criteria.EasyPenroseCriteria.test_visible_labels_pass",
+      "test": "test_penrose_criteria.EasyPenroseCriteria.test_school_label_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "Disjoint-A-C",
       "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_disjoint_a_c_fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_art_separate_from_science_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "Disjoint-A-C",
       "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_disjoint_a_c_pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_art_separate_from_science_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "In-p_0-A",
       "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_in_p_0_a_fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_0_inside_art_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "In-p_0-A",
       "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_in_p_0_a_pass",
-      "status": "passed"
-    },
-    {
-      "task_id": "penrose-regions-v1",
-      "criterion_id": "In-p_0-U",
-      "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_in_p_0_u_fail",
-      "status": "passed"
-    },
-    {
-      "task_id": "penrose-regions-v1",
-      "criterion_id": "In-p_0-U",
-      "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_in_p_0_u_pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_0_inside_art_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "In-p_1-A",
       "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_in_p_1_a_fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_1_inside_art_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "In-p_1-A",
       "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_in_p_1_a_pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_1_inside_art_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "In-p_1-B",
       "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_in_p_1_b_fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_1_inside_music_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "In-p_1-B",
       "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_in_p_1_b_pass",
-      "status": "passed"
-    },
-    {
-      "task_id": "penrose-regions-v1",
-      "criterion_id": "In-p_1-U",
-      "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_in_p_1_u_fail",
-      "status": "passed"
-    },
-    {
-      "task_id": "penrose-regions-v1",
-      "criterion_id": "In-p_1-U",
-      "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_in_p_1_u_pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_1_inside_music_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "In-p_2-B",
       "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_in_p_2_b_fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_2_inside_music_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "In-p_2-B",
       "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_in_p_2_b_pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_2_inside_music_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "In-p_2-C",
       "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_in_p_2_c_fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_2_inside_science_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "In-p_2-C",
       "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_in_p_2_c_pass",
-      "status": "passed"
-    },
-    {
-      "task_id": "penrose-regions-v1",
-      "criterion_id": "In-p_2-U",
-      "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_in_p_2_u_fail",
-      "status": "passed"
-    },
-    {
-      "task_id": "penrose-regions-v1",
-      "criterion_id": "In-p_2-U",
-      "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_in_p_2_u_pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_2_inside_science_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "In-p_3-C",
       "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_in_p_3_c_fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_3_inside_science_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "In-p_3-C",
       "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_in_p_3_c_pass",
-      "status": "passed"
-    },
-    {
-      "task_id": "penrose-regions-v1",
-      "criterion_id": "In-p_3-U",
-      "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_in_p_3_u_fail",
-      "status": "passed"
-    },
-    {
-      "task_id": "penrose-regions-v1",
-      "criterion_id": "In-p_3-U",
-      "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_in_p_3_u_pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_3_inside_science_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "Intersecting-A-B",
       "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_intersecting_a_b_fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_art_overlaps_music_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "Intersecting-A-B",
       "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_intersecting_a_b_pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_art_overlaps_music_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "Intersecting-B-C",
       "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_intersecting_b_c_fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_music_overlaps_science_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "Intersecting-B-C",
       "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_intersecting_b_c_pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_music_overlaps_science_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "NotIn-p_0-B",
       "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_notin_p_0_b_fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_0_outside_music_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "NotIn-p_0-B",
       "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_notin_p_0_b_pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_0_outside_music_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "NotIn-p_0-C",
       "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_notin_p_0_c_fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_0_outside_science_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "NotIn-p_0-C",
       "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_notin_p_0_c_pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_0_outside_science_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "NotIn-p_1-C",
       "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_notin_p_1_c_fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_1_outside_science_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "NotIn-p_1-C",
       "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_notin_p_1_c_pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_1_outside_science_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "NotIn-p_2-A",
       "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_notin_p_2_a_fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_2_outside_art_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "NotIn-p_2-A",
       "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_notin_p_2_a_pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_2_outside_art_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "NotIn-p_3-A",
       "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_notin_p_3_a_fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_3_outside_art_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "NotIn-p_3-A",
       "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_notin_p_3_a_pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_3_outside_art_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "NotIn-p_3-B",
       "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_notin_p_3_b_fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_3_outside_music_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "NotIn-p_3-B",
       "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_notin_p_3_b_pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_p_3_outside_music_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "Subset-A-U",
       "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_subset_a_u_fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_art_inside_school_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "Subset-A-U",
       "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_subset_a_u_pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_art_inside_school_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "Subset-B-U",
       "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_subset_b_u_fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_music_inside_school_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "Subset-B-U",
       "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_subset_b_u_pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_music_inside_school_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "Subset-C-U",
       "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_subset_c_u_fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_science_inside_school_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
       "criterion_id": "Subset-C-U",
       "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_subset_c_u_pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_science_inside_school_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "penrose-regions-v1",
+      "criterion_id": "circle-A",
+      "scenario": "fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_art_circle_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "penrose-regions-v1",
+      "criterion_id": "circle-A",
+      "scenario": "pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_art_circle_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "penrose-regions-v1",
+      "criterion_id": "circle-B",
+      "scenario": "fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_music_circle_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "penrose-regions-v1",
+      "criterion_id": "circle-B",
+      "scenario": "pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_music_circle_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "penrose-regions-v1",
+      "criterion_id": "circle-C",
+      "scenario": "fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_science_circle_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "penrose-regions-v1",
+      "criterion_id": "circle-C",
+      "scenario": "pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_science_circle_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "penrose-regions-v1",
+      "criterion_id": "circle-U",
+      "scenario": "fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_school_circle_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "penrose-regions-v1",
+      "criterion_id": "circle-U",
+      "scenario": "pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_school_circle_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "penrose-regions-v1",
+      "criterion_id": "circle-labels",
+      "scenario": "fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_circle_labels_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "penrose-regions-v1",
+      "criterion_id": "circle-labels",
+      "scenario": "pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_circle_labels_pass",
       "status": "passed"
     },
     {
@@ -664,72 +1364,86 @@
     },
     {
       "task_id": "penrose-regions-v1",
-      "criterion_id": "labels",
+      "criterion_id": "membership-in",
       "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_labels_fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_membership_in_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
-      "criterion_id": "labels",
+      "criterion_id": "membership-in",
       "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_labels_pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_membership_in_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
-      "criterion_id": "object-set",
+      "criterion_id": "membership-out",
       "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_object_set_fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_membership_out_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
-      "criterion_id": "object-set",
+      "criterion_id": "membership-out",
       "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_object_set_pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_membership_out_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
-      "criterion_id": "objects",
+      "criterion_id": "no-nesting",
       "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_objects_fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_no_nesting_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
-      "criterion_id": "objects",
+      "criterion_id": "no-nesting",
       "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_objects_pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_no_nesting_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
-      "criterion_id": "source-evidence",
+      "criterion_id": "student-labels",
       "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_source_evidence_fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_student_labels_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
-      "criterion_id": "source-evidence",
+      "criterion_id": "student-labels",
       "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_source_evidence_pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_student_labels_pass",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
-      "criterion_id": "visible-labels",
+      "criterion_id": "students",
       "scenario": "fail",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_visible_labels_fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_students_fail",
       "status": "passed"
     },
     {
       "task_id": "penrose-regions-v1",
-      "criterion_id": "visible-labels",
+      "criterion_id": "students",
       "scenario": "pass",
-      "test": "test_penrose_criteria.HardPenroseCriteria.test_visible_labels_pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_students_pass",
+      "status": "passed"
+    },
+    {
+      "task_id": "penrose-regions-v1",
+      "criterion_id": "students-in-school",
+      "scenario": "fail",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_students_in_school_fail",
+      "status": "passed"
+    },
+    {
+      "task_id": "penrose-regions-v1",
+      "criterion_id": "students-in-school",
+      "scenario": "pass",
+      "test": "test_penrose_criteria.HardPenroseCriteria.test_students_in_school_pass",
       "status": "passed"
     },
     {
@@ -748,6 +1462,62 @@
     },
     {
       "task_id": "vega-lite-bar-v1",
+      "criterion_id": "bar-books",
+      "scenario": "fail",
+      "test": "test_vega_criteria.EasyVegaCriteria.test_bar_books_fail_category_missing",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-bar-v1",
+      "criterion_id": "bar-books",
+      "scenario": "pass",
+      "test": "test_vega_criteria.EasyVegaCriteria.test_bar_books_pass_one_bar",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-bar-v1",
+      "criterion_id": "bar-games",
+      "scenario": "fail",
+      "test": "test_vega_criteria.EasyVegaCriteria.test_bar_games_fail_category_missing",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-bar-v1",
+      "criterion_id": "bar-games",
+      "scenario": "pass",
+      "test": "test_vega_criteria.EasyVegaCriteria.test_bar_games_pass_one_bar",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-bar-v1",
+      "criterion_id": "bar-music",
+      "scenario": "fail",
+      "test": "test_vega_criteria.EasyVegaCriteria.test_bar_music_fail_category_missing",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-bar-v1",
+      "criterion_id": "bar-music",
+      "scenario": "pass",
+      "test": "test_vega_criteria.EasyVegaCriteria.test_bar_music_pass_one_bar",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-bar-v1",
+      "criterion_id": "chart-title",
+      "scenario": "fail",
+      "test": "test_vega_criteria.EasyVegaCriteria.test_chart_title_fail_missing_chart_title",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-bar-v1",
+      "criterion_id": "chart-title",
+      "scenario": "pass",
+      "test": "test_vega_criteria.EasyVegaCriteria.test_chart_title_pass_sales_by_category",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-bar-v1",
       "criterion_id": "compiles",
       "scenario": "fail",
       "test": "test_vega_criteria.EasyVegaCriteria.test_compiles_fail_unknown_mark",
@@ -758,20 +1528,6 @@
       "criterion_id": "compiles",
       "scenario": "pass",
       "test": "test_vega_criteria.EasyVegaCriteria.test_compiles_pass_valid_bar_program",
-      "status": "passed"
-    },
-    {
-      "task_id": "vega-lite-bar-v1",
-      "criterion_id": "data",
-      "scenario": "fail",
-      "test": "test_vega_criteria.EasyVegaCriteria.test_data_fail_mean_instead_of_total",
-      "status": "passed"
-    },
-    {
-      "task_id": "vega-lite-bar-v1",
-      "criterion_id": "data",
-      "scenario": "pass",
-      "test": "test_vega_criteria.EasyVegaCriteria.test_data_pass_totals_950_855_700",
       "status": "passed"
     },
     {
@@ -790,30 +1546,58 @@
     },
     {
       "task_id": "vega-lite-bar-v1",
-      "criterion_id": "supplied-data",
+      "criterion_id": "separate-bars",
       "scenario": "fail",
-      "test": "test_vega_criteria.EasyVegaCriteria.test_supplied_data_fail_precomputed_totals",
+      "test": "test_vega_criteria.EasyVegaCriteria.test_separate_bars_fail_overlapping_wide_rectangles",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-bar-v1",
-      "criterion_id": "supplied-data",
+      "criterion_id": "separate-bars",
       "scenario": "pass",
-      "test": "test_vega_criteria.EasyVegaCriteria.test_supplied_data_pass_sales_file",
+      "test": "test_vega_criteria.EasyVegaCriteria.test_separate_bars_pass_side_by_side",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-bar-v1",
-      "criterion_id": "titles",
+      "criterion_id": "total-books",
       "scenario": "fail",
-      "test": "test_vega_criteria.EasyVegaCriteria.test_titles_fail_missing_chart_title",
+      "test": "test_vega_criteria.EasyVegaCriteria.test_total_books_fail_price_off_by_one",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-bar-v1",
-      "criterion_id": "titles",
+      "criterion_id": "total-books",
       "scenario": "pass",
-      "test": "test_vega_criteria.EasyVegaCriteria.test_titles_pass_chart_and_two_axis_titles",
+      "test": "test_vega_criteria.EasyVegaCriteria.test_total_books_pass_six_months_sum_to_950",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-bar-v1",
+      "criterion_id": "total-games",
+      "scenario": "fail",
+      "test": "test_vega_criteria.EasyVegaCriteria.test_total_games_fail_price_off_by_one",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-bar-v1",
+      "criterion_id": "total-games",
+      "scenario": "pass",
+      "test": "test_vega_criteria.EasyVegaCriteria.test_total_games_pass_six_months_sum_to_855",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-bar-v1",
+      "criterion_id": "total-music",
+      "scenario": "fail",
+      "test": "test_vega_criteria.EasyVegaCriteria.test_total_music_fail_price_off_by_one",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-bar-v1",
+      "criterion_id": "total-music",
+      "scenario": "pass",
+      "test": "test_vega_criteria.EasyVegaCriteria.test_total_music_pass_six_months_sum_to_700",
       "status": "passed"
     },
     {
@@ -831,157 +1615,409 @@
       "status": "passed"
     },
     {
+      "task_id": "vega-lite-bar-v1",
+      "criterion_id": "x-title",
+      "scenario": "fail",
+      "test": "test_vega_criteria.EasyVegaCriteria.test_x_title_fail_hidden_horizontal_label",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-bar-v1",
+      "criterion_id": "x-title",
+      "scenario": "pass",
+      "test": "test_vega_criteria.EasyVegaCriteria.test_x_title_pass_category",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-bar-v1",
+      "criterion_id": "y-title",
+      "scenario": "fail",
+      "test": "test_vega_criteria.EasyVegaCriteria.test_y_title_fail_hidden_vertical_label",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-bar-v1",
+      "criterion_id": "y-title",
+      "scenario": "pass",
+      "test": "test_vega_criteria.EasyVegaCriteria.test_y_title_pass_total_sales",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "bar-axes",
+      "scenario": "fail",
+      "test": "test_vega_criteria.HardVegaCriteria.test_bar_axes_fail_missing_total_title",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "bar-axes",
+      "scenario": "pass",
+      "test": "test_vega_criteria.HardVegaCriteria.test_bar_axes_pass_category_and_total",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "bar-filter",
+      "scenario": "fail",
+      "test": "test_vega_criteria.HardVegaCriteria.test_bar_filter_fail_excludes_equal_prices",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "bar-filter",
+      "scenario": "pass",
+      "test": "test_vega_criteria.HardVegaCriteria.test_bar_filter_pass_includes_books_at_120",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "bar-title",
+      "scenario": "fail",
+      "test": "test_vega_criteria.HardVegaCriteria.test_bar_title_fail_global_title_only",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "bar-title",
+      "scenario": "pass",
+      "test": "test_vega_criteria.HardVegaCriteria.test_bar_title_pass_totals_title",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "bars",
+      "scenario": "fail",
+      "test": "test_vega_criteria.HardVegaCriteria.test_bars_fail_missing_bar_chart",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "bars",
+      "scenario": "pass",
+      "test": "test_vega_criteria.HardVegaCriteria.test_bars_pass_visible_bars",
+      "status": "passed"
+    },
+    {
       "task_id": "vega-lite-linked-sales-v1",
       "criterion_id": "brush-target",
       "scenario": "fail",
-      "test": "test_vega_criteria.HardVegaCriteria.test_brush_target_fail_brush_on_category_bars",
+      "test": "test_vega_criteria.HardVegaCriteria.test_brush_target_fail_category_on_bars",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-linked-sales-v1",
       "criterion_id": "brush-target",
       "scenario": "pass",
-      "test": "test_vega_criteria.HardVegaCriteria.test_brush_target_pass_brush_on_scatterplot",
+      "test": "test_vega_criteria.HardVegaCriteria.test_brush_target_pass_months_on_scatterplot",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-linked-sales-v1",
       "criterion_id": "category-colors",
       "scenario": "fail",
-      "test": "test_vega_criteria.HardVegaCriteria.test_category_colors_fail_every_category_is_blue",
+      "test": "test_vega_criteria.HardVegaCriteria.test_category_colors_fail_all_blue",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-linked-sales-v1",
       "criterion_id": "category-colors",
       "scenario": "pass",
-      "test": "test_vega_criteria.HardVegaCriteria.test_category_colors_pass_distinct_category_colors",
+      "test": "test_vega_criteria.HardVegaCriteria.test_category_colors_pass_distinct_colors",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "clear",
+      "scenario": "fail",
+      "test": "test_vega_criteria.HardVegaCriteria.test_clear_fail_disabled",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "clear",
+      "scenario": "pass",
+      "test": "test_vega_criteria.HardVegaCriteria.test_clear_pass_double_click",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "cleared-totals",
+      "scenario": "fail",
+      "test": "test_vega_criteria.HardVegaCriteria.test_cleared_totals_fail_bars_stuck_on_months_two_to_four",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "cleared-totals",
+      "scenario": "pass",
+      "test": "test_vega_criteria.HardVegaCriteria.test_cleared_totals_pass_all_eligible_months",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "compiles",
+      "scenario": "fail",
+      "test": "test_vega_criteria.HardVegaCriteria.test_compiles_fail_invalid_mark",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "compiles",
+      "scenario": "pass",
+      "test": "test_vega_criteria.HardVegaCriteria.test_compiles_pass_valid_pair",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-linked-sales-v1",
       "criterion_id": "context",
       "scenario": "fail",
-      "test": "test_vega_criteria.HardVegaCriteria.test_context_fail_every_point_has_equal_emphasis",
+      "test": "test_vega_criteria.HardVegaCriteria.test_context_fail_equal_emphasis",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-linked-sales-v1",
       "criterion_id": "context",
       "scenario": "pass",
-      "test": "test_vega_criteria.HardVegaCriteria.test_context_pass_months_2_to_4_keep_other_points_faded",
+      "test": "test_vega_criteria.HardVegaCriteria.test_context_pass_other_months_faded",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-linked-sales-v1",
-      "criterion_id": "controls",
+      "criterion_id": "empty-bars",
       "scenario": "fail",
-      "test": "test_vega_criteria.HardVegaCriteria.test_controls_fail_wrong_slider_default",
+      "test": "test_vega_criteria.HardVegaCriteria.test_empty_bars_fail_unfiltered_bars_remain",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-linked-sales-v1",
-      "criterion_id": "controls",
+      "criterion_id": "empty-bars",
       "scenario": "pass",
-      "test": "test_vega_criteria.HardVegaCriteria.test_controls_pass_threshold_120_and_month_brush",
+      "test": "test_vega_criteria.HardVegaCriteria.test_empty_bars_pass_interval_between_months",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "initial-totals",
+      "scenario": "fail",
+      "test": "test_vega_criteria.HardVegaCriteria.test_initial_totals_fail_preselected_months",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "initial-totals",
+      "scenario": "pass",
+      "test": "test_vega_criteria.HardVegaCriteria.test_initial_totals_pass_all_months",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "month",
+      "scenario": "fail",
+      "test": "test_vega_criteria.HardVegaCriteria.test_month_fail_zero_based_months",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "month",
+      "scenario": "pass",
+      "test": "test_vega_criteria.HardVegaCriteria.test_month_pass_january_is_one",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-linked-sales-v1",
       "criterion_id": "persistence",
       "scenario": "fail",
-      "test": "test_vega_criteria.HardVegaCriteria.test_persistence_fail_threshold_change_clears_chosen_months",
+      "test": "test_vega_criteria.HardVegaCriteria.test_persistence_fail_selection_reset_at_250",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-linked-sales-v1",
       "criterion_id": "persistence",
       "scenario": "pass",
-      "test": "test_vega_criteria.HardVegaCriteria.test_persistence_pass_chosen_months_survive_threshold_250",
+      "test": "test_vega_criteria.HardVegaCriteria.test_persistence_pass_selection_retained_at_250",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-linked-sales-v1",
-      "criterion_id": "records",
+      "criterion_id": "point-filter",
       "scenario": "fail",
-      "test": "test_vega_criteria.HardVegaCriteria.test_records_fail_zero_based_months",
+      "test": "test_vega_criteria.HardVegaCriteria.test_point_filter_fail_excludes_equal_prices",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-linked-sales-v1",
-      "criterion_id": "records",
+      "criterion_id": "point-filter",
       "scenario": "pass",
-      "test": "test_vega_criteria.HardVegaCriteria.test_records_pass_month_numbers_and_threshold_filter",
+      "test": "test_vega_criteria.HardVegaCriteria.test_point_filter_pass_includes_books_at_120",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-linked-sales-v1",
-      "criterion_id": "supplied-data",
+      "criterion_id": "price",
       "scenario": "fail",
-      "test": "test_vega_criteria.HardVegaCriteria.test_supplied_data_fail_inline_rows",
+      "test": "test_vega_criteria.HardVegaCriteria.test_price_fail_month_plotted_as_price",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-linked-sales-v1",
-      "criterion_id": "supplied-data",
+      "criterion_id": "price",
       "scenario": "pass",
-      "test": "test_vega_criteria.HardVegaCriteria.test_supplied_data_pass_sales_file",
+      "test": "test_vega_criteria.HardVegaCriteria.test_price_pass_item_sales",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-linked-sales-v1",
-      "criterion_id": "titles",
+      "criterion_id": "scatter-axes",
       "scenario": "fail",
-      "test": "test_vega_criteria.HardVegaCriteria.test_titles_fail_global_title_cannot_replace_bar_title",
+      "test": "test_vega_criteria.HardVegaCriteria.test_scatter_axes_fail_missing_month_title",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-linked-sales-v1",
-      "criterion_id": "titles",
+      "criterion_id": "scatter-axes",
       "scenario": "pass",
-      "test": "test_vega_criteria.HardVegaCriteria.test_titles_pass_each_chart_has_its_own_title",
+      "test": "test_vega_criteria.HardVegaCriteria.test_scatter_axes_pass_month_and_price",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "scatter-title",
+      "scenario": "fail",
+      "test": "test_vega_criteria.HardVegaCriteria.test_scatter_title_fail_global_title_only",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "scatter-title",
+      "scenario": "pass",
+      "test": "test_vega_criteria.HardVegaCriteria.test_scatter_title_pass_monthly_title",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "scatterplot",
+      "scenario": "fail",
+      "test": "test_vega_criteria.HardVegaCriteria.test_scatterplot_fail_line_chart",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "scatterplot",
+      "scenario": "pass",
+      "test": "test_vega_criteria.HardVegaCriteria.test_scatterplot_pass_point_marks",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "slider-default",
+      "scenario": "fail",
+      "test": "test_vega_criteria.HardVegaCriteria.test_slider_default_fail_starts_at_110",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "slider-default",
+      "scenario": "pass",
+      "test": "test_vega_criteria.HardVegaCriteria.test_slider_default_pass_starts_at_120",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "slider-max",
+      "scenario": "fail",
+      "test": "test_vega_criteria.HardVegaCriteria.test_slider_max_fail_stops_at_200",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "slider-max",
+      "scenario": "pass",
+      "test": "test_vega_criteria.HardVegaCriteria.test_slider_max_pass_reaches_250",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "slider-min",
+      "scenario": "fail",
+      "test": "test_vega_criteria.HardVegaCriteria.test_slider_min_fail_minimum_ten",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "slider-min",
+      "scenario": "pass",
+      "test": "test_vega_criteria.HardVegaCriteria.test_slider_min_pass_starts_at_zero",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "slider-step",
+      "scenario": "fail",
+      "test": "test_vega_criteria.HardVegaCriteria.test_slider_step_fail_increments_of_five",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "slider-step",
+      "scenario": "pass",
+      "test": "test_vega_criteria.HardVegaCriteria.test_slider_step_pass_increments_of_ten",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-linked-sales-v1",
       "criterion_id": "tooltip",
       "scenario": "fail",
-      "test": "test_vega_criteria.HardVegaCriteria.test_tooltip_fail_only_category_name_is_displayed",
+      "test": "test_vega_criteria.HardVegaCriteria.test_tooltip_fail_only_category_name",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-linked-sales-v1",
       "criterion_id": "tooltip",
       "scenario": "pass",
-      "test": "test_vega_criteria.HardVegaCriteria.test_tooltip_pass_current_total_is_displayed",
+      "test": "test_vega_criteria.HardVegaCriteria.test_tooltip_pass_current_total",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-linked-sales-v1",
       "criterion_id": "totals",
       "scenario": "fail",
-      "test": "test_vega_criteria.HardVegaCriteria.test_totals_fail_average_height_instead_of_sum",
+      "test": "test_vega_criteria.HardVegaCriteria.test_totals_fail_average_instead_of_total",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-linked-sales-v1",
       "criterion_id": "totals",
       "scenario": "pass",
-      "test": "test_vega_criteria.HardVegaCriteria.test_totals_pass_sum_after_threshold_and_month_selection",
+      "test": "test_vega_criteria.HardVegaCriteria.test_totals_pass_sum_selected_months",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-linked-sales-v1",
-      "criterion_id": "views",
+      "criterion_id": "update-bars",
       "scenario": "fail",
-      "test": "test_vega_criteria.HardVegaCriteria.test_views_fail_missing_bar_chart",
+      "test": "test_vega_criteria.HardVegaCriteria.test_update_bars_fail_fixed_price",
       "status": "passed"
     },
     {
       "task_id": "vega-lite-linked-sales-v1",
-      "criterion_id": "views",
+      "criterion_id": "update-bars",
       "scenario": "pass",
-      "test": "test_vega_criteria.HardVegaCriteria.test_views_pass_scatterplot_and_bars",
+      "test": "test_vega_criteria.HardVegaCriteria.test_update_bars_pass_changing_totals",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "update-points",
+      "scenario": "fail",
+      "test": "test_vega_criteria.HardVegaCriteria.test_update_points_fail_fixed_price",
+      "status": "passed"
+    },
+    {
+      "task_id": "vega-lite-linked-sales-v1",
+      "criterion_id": "update-points",
+      "scenario": "pass",
+      "test": "test_vega_criteria.HardVegaCriteria.test_update_points_pass_changing_prices",
       "status": "passed"
     }
   ]

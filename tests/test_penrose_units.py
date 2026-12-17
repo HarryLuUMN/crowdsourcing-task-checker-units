@@ -62,7 +62,7 @@ class PenroseChecks(unittest.TestCase):
         source = source.replace("where i == 0 || i == 3", "where j != 1 && j != 2")
         self.assertTrue(self.hard(source=source)["passed"])
 
-    def test_symmetric_where_predicate_is_equivalent(self):
+    def test_where_on_clubs_cannot_select_students(self):
         source = self.hard_source.replace(
             "NotIn(p_i, B) for i in [0, 3] where i == 0 || i == 3",
             "NotIn(p_0, B)\nNotIn(p_3, B)")
@@ -71,7 +71,8 @@ class PenroseChecks(unittest.TestCase):
         for predicate in result["evidence"]["predicates"]:
             if predicate == {"name": "Intersecting", "args": ["B", "C"]}:
                 predicate["args"].reverse()
-        self.assertTrue(self.hard(result=result, source=source)["passed"])
+        checked = self.hard(result=result, source=source)
+        self.assertEqual([item["id"] for item in checked["tests"] if not item["passed"]], ["where"])
 
     def test_compilation_failure_and_missing_evidence_fail(self):
         for result in [{"ok": False}, {"ok": True}, {"ok": True, "evidence": {"predicates": None}}]:
@@ -89,7 +90,25 @@ class PenroseChecks(unittest.TestCase):
             item for item in result["evidence"]["predicates"]
             if not (item["name"] == "NotIn" and item["args"] == ["p_0", "B"])
         ]
-        self.assertFalse(self.hard(result=result)["passed"])
+        checked = self.hard(result=result)
+        self.assertTrue(self.unit(checked, "NotIn-p_0-B"))
+        self.assertFalse(self.unit(checked, "membership-out"))
+
+    def test_missing_classroom_skips_only_dependent_checks(self):
+        result = copy.deepcopy(self.easy_result)
+        del result["evidence"]["shapes"]["A"]
+        checked = easy_checker.check(result, "penrose-nested-v1")
+        ids = {item["id"] for item in checked["tests"]}
+        self.assertFalse(self.unit(checked, "circle-A"))
+        self.assertNotIn("label-A", ids)
+        self.assertNotIn("Subset-A-B", ids)
+        self.assertTrue(self.unit(checked, "Subset-B-C"))
+
+    def test_extra_classroom_is_rejected(self):
+        result = copy.deepcopy(self.easy_result)
+        result["evidence"]["objects"]["extra"] = "Set"
+        checked = easy_checker.check(result, "penrose-nested-v1")
+        self.assertFalse(self.unit(checked, "object-set"))
 
     def test_missing_or_null_labels_fail(self):
         for missing in ("", None):
@@ -130,7 +149,7 @@ class PenroseChecks(unittest.TestCase):
         source = self.hard_source.replace("Point p_i for i in [0, 3]",
             "Point p_0, p_1, p_2, p_3\n-- Point p_i for i in [0, 3]")
         checked = self.hard(source=source)
-        self.assertTrue(self.unit(checked, "source-evidence"))
+        self.assertNotIn("source-evidence", [item["id"] for item in checked["tests"]])
         self.assertFalse(self.unit(checked, "indexed-points"))
 
     def test_commented_and_dead_where_do_not_count(self):
@@ -139,7 +158,7 @@ class PenroseChecks(unittest.TestCase):
             "NotIn(p_0, B)\nNotIn(p_3, B)\n-- " + indexed)
         source += "\nIn(p_i, U) for i in [3, 0] where true\n"
         checked = self.hard(source=source)
-        self.assertTrue(self.unit(checked, "source-evidence"))
+        self.assertNotIn("source-evidence", [item["id"] for item in checked["tests"]])
         self.assertFalse(self.unit(checked, "where"))
 
     def test_comments_cannot_satisfy_indexed_predicates(self):
@@ -148,7 +167,7 @@ class PenroseChecks(unittest.TestCase):
         source = "Set U, A, B, C\nPoint p_i for i in [0, 3]\n" + facts + "\nAutoLabel All"
         source += "\n-- In(p_i, U) for i in [0, 3] where true\n"
         checked = self.hard(source=source)
-        self.assertTrue(self.unit(checked, "source-evidence"))
+        self.assertNotIn("source-evidence", [item["id"] for item in checked["tests"]])
         self.assertFalse(self.unit(checked, "indexed-relations"))
 
     def test_unrelated_source_cannot_supply_index_proof(self):

@@ -2,7 +2,6 @@
 import json
 import os
 from pathlib import Path
-import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,7 +11,7 @@ PLATFORM = Path(os.environ.get("CROWDCODE_PLATFORM_ROOT",
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(PLATFORM))
 from run_checker import _load_checker
-from vega_task import SALES_DATA, evaluate_vega_runtime
+from vega_task import evaluate_vega_runtime
 
 
 def fixture(difficulty):
@@ -29,15 +28,7 @@ def evaluate(specification, difficulty):
     return _load_checker(relative).check(result, task_id, source=source, platform=PLATFORM)
 
 
-def brush_transition(reset_on_change):
-    """Test persistence with store snapshots produced by the pinned Vega runtime."""
-    child = subprocess.run(
-        ["node", "--max-old-space-size=192", str(FIXTURES / "brush_transition.cjs")],
-        input=json.dumps({"spec": fixture("hard"), "data": SALES_DATA,
-                          "platform": str(PLATFORM), "resetOnChange": reset_on_change,
-                          "predicateModule": str(ROOT / "vegalite" / "selection_state.cjs")}),
-        text=True, capture_output=True, timeout=20, check=False,
-    )
-    if child.returncode:
-        raise AssertionError(child.stderr or child.stdout)
-    return json.loads(child.stdout)
+def linked_states():
+    """Collect editable snapshots for transition failures that require a stale view."""
+    checker = _load_checker("vegalite/task2_checker.py")
+    return checker, checker.observe(fixture("hard"), PLATFORM, "hard")["states"]

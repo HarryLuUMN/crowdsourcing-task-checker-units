@@ -46,10 +46,10 @@ class VegaUnitTests(unittest.TestCase):
     def test_easy_rejects_wrong_totals_titles_and_inline_answers(self):
         spec = copy.deepcopy(self.easy)
         spec["encoding"]["y"]["aggregate"] = "mean"
-        self.assert_rejected(spec, unit="data")
+        self.assert_rejected(spec, unit="total-books")
         spec = copy.deepcopy(self.easy)
         spec["title"] = ""
-        self.assert_rejected(spec, unit="titles")
+        self.assert_rejected(spec, unit="chart-title")
         spec = copy.deepcopy(self.easy)
         spec["data"] = {"values": [{"category": "Books", "sales": 950}, {"category": "Games", "sales": 855}, {"category": "Music", "sales": 700}]}
         self.assert_rejected(spec, unit="supplied-data")
@@ -85,37 +85,58 @@ class VegaUnitTests(unittest.TestCase):
         spec["params"].append(selection)
         self.assertTrue(self.check(spec, True)["passed"])
 
+    def test_category_brush_does_not_run_month_scenarios(self):
+        spec = copy.deepcopy(self.hard)
+        spec["vconcat"][0]["encoding"]["x"] = {"field": "category", "type": "nominal"}
+        report = self.check(spec, True)
+        self.assertEqual(report["runtime_cases"], 0)
+        self.assertEqual([test["id"] for test in report["tests"] if not test["passed"]], ["brush-target"])
+
     def test_each_chart_needs_its_own_title_and_axes(self):
         for panel in [0, 1]:
             with self.subTest(panel=panel):
                 spec = copy.deepcopy(self.hard)
                 del spec["vconcat"][panel]["title"]
                 self.assertTrue(spec["title"])
-                self.assert_rejected(spec, True, "titles")
+                self.assert_rejected(spec, True, ["scatter-title", "bar-title"][panel])
         for panel in [0, 1]:
             for channel in ["x", "y"]:
                 with self.subTest(panel=panel, channel=channel):
                     spec = copy.deepcopy(self.hard)
                     spec["vconcat"][panel]["encoding"][channel]["title"] = None
-                    self.assert_rejected(spec, True, "titles")
+                    self.assert_rejected(spec, True, ["scatter-axes", "bar-axes"][panel])
 
     def test_hard_rejects_selection_and_boundary_failures(self):
         mutations = [
-            ("two_dimensional", lambda s: s["vconcat"][0]["params"][0]["select"].update(encodings=["x", "y"]), "controls"),
-            ("no_clear", lambda s: s["vconcat"][0]["params"][0]["select"].update(clear=False), "controls"),
-            ("wrong_default", lambda s: s["params"][0].update(value=0), "controls"),
-            ("wrong_slider_step", lambda s: s["params"][0]["bind"].update(step=20), "controls"),
-            ("strict_threshold", lambda s: s["transform"][1].update(filter="datum.sales > threshold"), "records"),
-            ("fixed_threshold", lambda s: s["transform"][1].update(filter="datum.sales >= 120"), "records"),
-            ("wrong_month", lambda s: s["transform"][0].update(calculate="utcmonth(toDate(datum.month))"), "records"),
-            ("empty_means_none", lambda s: s["vconcat"][1]["transform"][0]["filter"].update(empty=False), "totals"),
-            ("context_deleted", lambda s: s["vconcat"][0].update(transform=[{"filter": {"param": "months"}}]), "records"),
+            ("two_dimensional", lambda s: s["vconcat"][0]["params"][0]["select"].update(encodings=["x", "y"]), "brush-target"),
+            ("no_clear", lambda s: s["vconcat"][0]["params"][0]["select"].update(clear=False), "clear"),
+            ("missing_default", lambda s: s["params"][0].pop("value"), "slider-default"),
+            ("null_default", lambda s: s["params"][0].update(value=None), "slider-default"),
+            ("string_default", lambda s: s["params"][0].update(value="120"), "slider-default"),
+            ("wrong_default", lambda s: s["params"][0].update(value=0), "slider-default"),
+            ("wrong_slider_step", lambda s: s["params"][0]["bind"].update(step=20), "slider-step"),
+            ("strict_threshold", lambda s: s["transform"][1].update(filter="datum.sales > threshold"), "point-filter"),
+            ("fixed_threshold", lambda s: s["transform"][1].update(filter="datum.sales >= 120"), "point-filter"),
+            ("wrong_month", lambda s: s["transform"][0].update(calculate="utcmonth(toDate(datum.month))"), "month"),
+            ("empty_means_none", lambda s: s["vconcat"][1]["transform"][0]["filter"].update(empty=False), "bar-filter"),
+            ("context_deleted", lambda s: s["vconcat"][0].update(transform=[{"filter": {"param": "months"}}]), "context"),
         ]
         for name, mutate, unit in mutations:
             with self.subTest(name=name):
                 spec = copy.deepcopy(self.hard)
                 mutate(spec)
                 self.assert_rejected(spec, True, unit)
+
+    def test_aggregate_dropping_the_original_date_reports_month_and_records(self):
+        spec = copy.deepcopy(self.hard)
+        spec["vconcat"][0]["encoding"]["y"]["aggregate"] = "sum"
+        failed = {test["id"] for test in self.check(spec, True)["tests"] if not test["passed"]}
+        self.assertEqual(failed, {"month", "point-filter"})
+
+    def test_hard_rejects_inline_sales(self):
+        spec = copy.deepcopy(self.hard)
+        spec["data"] = {"values": []}
+        self.assert_rejected(spec, True, "supplied-data")
 
     def test_hard_rejects_wrong_summary_or_tooltip(self):
         spec = copy.deepcopy(self.hard)
@@ -141,7 +162,7 @@ class VegaUnitTests(unittest.TestCase):
             with self.subTest(bar=field):
                 spec = copy.deepcopy(self.hard)
                 spec["vconcat"][1]["mark"] = {"type": "bar", field: 0}
-                self.assert_rejected(spec, True, "totals")
+                self.assert_rejected(spec, True, "bars")
         spec = copy.deepcopy(self.hard)
         spec["vconcat"][0]["encoding"]["opacity"] = {"value": 1}
         self.assert_rejected(spec, True, "context")

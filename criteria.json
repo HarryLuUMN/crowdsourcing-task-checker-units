@@ -1,5 +1,5 @@
 {
-  "description": "Passable task criteria. Error-only guards are tested separately by integration and regression suites.",
+  "description": "Task Book criteria in reading order. Each entry maps the original wording to a result ID and a function in the task checker. Error-only guards are separate.",
   "tasks": [
     {
       "task_id": "vega-lite-bar-v1",
@@ -8,27 +8,68 @@
       "criteria": [
         {
           "id": "compiles",
-          "label": "Chart compiles and executes"
-        },
-        {
-          "id": "supplied-data",
-          "label": "Supplied sales dataset"
+          "label": "Your chart runs without errors.",
+          "function": "check_compiles"
         },
         {
           "id": "mark",
-          "label": "Required chart type"
+          "label": "Your chart uses bars to show sales.",
+          "function": "check_mark"
         },
         {
-          "id": "data",
-          "label": "Required data and visual encodings"
+          "id": "bar-books",
+          "label": "There is exactly one bar for Books.",
+          "function": "check_books_bar"
         },
         {
-          "id": "titles",
-          "label": "Chart and axis titles"
+          "id": "bar-games",
+          "label": "There is exactly one bar for Games.",
+          "function": "check_games_bar"
+        },
+        {
+          "id": "bar-music",
+          "label": "There is exactly one bar for Music.",
+          "function": "check_music_bar"
+        },
+        {
+          "id": "total-books",
+          "label": "The Books bar shows total sales of $950.",
+          "function": "check_books_total"
+        },
+        {
+          "id": "total-games",
+          "label": "The Games bar shows total sales of $855.",
+          "function": "check_games_total"
+        },
+        {
+          "id": "total-music",
+          "label": "The Music bar shows total sales of $700.",
+          "function": "check_music_total"
         },
         {
           "id": "visible-bars",
-          "label": "Visible category bars"
+          "label": "All three bars are visible.",
+          "function": "check_visible_bars"
+        },
+        {
+          "id": "separate-bars",
+          "label": "The bars are displayed separately so they can be easily compared.",
+          "function": "check_separate_bars"
+        },
+        {
+          "id": "chart-title",
+          "label": "Your chart has a title.",
+          "function": "check_chart_title"
+        },
+        {
+          "id": "x-title",
+          "label": "The horizontal axis has a title.",
+          "function": "check_horizontal_title"
+        },
+        {
+          "id": "y-title",
+          "label": "The vertical axis has a title.",
+          "function": "check_vertical_title"
         }
       ]
     },
@@ -38,48 +79,139 @@
       "difficulty": "hard",
       "criteria": [
         {
-          "id": "supplied-data",
-          "label": "Supplied sales dataset"
+          "id": "compiles",
+          "label": "Your visualization runs without errors.",
+          "function": "check_compiles"
         },
         {
-          "id": "views",
-          "label": "Linked scatterplot and category bars"
+          "id": "scatterplot",
+          "label": "A scatterplot is displayed.",
+          "function": "check_scatterplot"
         },
         {
-          "id": "controls",
-          "label": "Sales slider and horizontal month brush"
+          "id": "bars",
+          "label": "A bar chart is displayed.",
+          "function": "check_bars"
         },
         {
-          "id": "titles",
-          "label": "Chart and axis titles"
+          "id": "scatter-title",
+          "label": "The scatterplot has a title.",
+          "function": "check_scatter_title"
         },
         {
-          "id": "brush-target",
-          "label": "Month brush belongs to the scatterplot"
+          "id": "bar-title",
+          "label": "The bar chart has a title.",
+          "function": "check_bar_title"
         },
         {
-          "id": "records",
-          "label": "Monthly records and threshold filtering"
+          "id": "scatter-axes",
+          "label": "Both axes of the scatterplot have titles.",
+          "function": "check_scatter_axes"
+        },
+        {
+          "id": "bar-axes",
+          "label": "Both axes of the bar chart have titles.",
+          "function": "check_bar_axes"
+        },
+        {
+          "id": "slider-default",
+          "label": "The minimum price slider starts at $120.",
+          "function": "check_slider_default"
+        },
+        {
+          "id": "slider-min",
+          "label": "The slider’s lowest price is $0.",
+          "function": "check_slider_min"
+        },
+        {
+          "id": "slider-max",
+          "label": "The slider’s highest price is $250.",
+          "function": "check_slider_max"
+        },
+        {
+          "id": "slider-step",
+          "label": "The slider moves in $10 increments.",
+          "function": "check_slider_step"
+        },
+        {
+          "id": "month",
+          "label": "The scatterplot shows the correct month for each item.",
+          "function": "check_month"
+        },
+        {
+          "id": "price",
+          "label": "The scatterplot shows the correct price for each item.",
+          "function": "check_price"
         },
         {
           "id": "category-colors",
-          "label": "Category colors"
+          "label": "Different product categories are shown in different colors.",
+          "function": "check_category_colors"
+        },
+        {
+          "id": "point-filter",
+          "label": "The scatterplot only shows items priced at or above the selected minimum.",
+          "function": "check_point_filter"
+        },
+        {
+          "id": "bar-filter",
+          "label": "The bar chart only includes items priced at or above the selected minimum.",
+          "function": "check_bar_filter"
+        },
+        {
+          "id": "brush-target",
+          "label": "Dragging across the scatterplot selects a range of months.",
+          "function": "check_brush_target"
         },
         {
           "id": "context",
-          "label": "Emphasis and retained context"
+          "label": "Selecting months keeps the points outside the selected range visible but faded.",
+          "function": "check_context"
         },
         {
           "id": "totals",
-          "label": "Totals after both filters"
+          "label": "The bar chart shows the correct total for each category within the selected months.",
+          "function": "check_totals"
         },
         {
           "id": "tooltip",
-          "label": "Current total-sales tooltips"
+          "label": "Hovering over each bar shows the correct total.",
+          "function": "check_tooltip"
+        },
+        {
+          "id": "initial-totals",
+          "label": "Before any months are selected, the bar chart shows totals for all months.",
+          "function": "check_initial_totals"
+        },
+        {
+          "id": "clear",
+          "label": "Double-clicking the scatterplot clears the month selection.",
+          "function": "check_clear"
+        },
+        {
+          "id": "cleared-totals",
+          "label": "Clearing the selection restores totals for all months that meet the minimum price.",
+          "function": "check_cleared_totals"
+        },
+        {
+          "id": "update-points",
+          "label": "Changing the minimum price updates the scatterplot.",
+          "function": "check_update_points"
+        },
+        {
+          "id": "update-bars",
+          "label": "Changing the minimum price updates the bar chart.",
+          "function": "check_update_bars"
         },
         {
           "id": "persistence",
-          "label": "Brush persistence and clearing"
+          "label": "Changing the minimum price keeps the selected months unchanged.",
+          "function": "check_persistence"
+        },
+        {
+          "id": "empty-bars",
+          "label": "When no items match the selected filters, no bars are displayed.",
+          "function": "check_empty_bars"
         }
       ]
     },
@@ -90,35 +222,48 @@
       "criteria": [
         {
           "id": "compiled",
-          "label": "Successful diagram compilation"
+          "label": "Your diagram runs without errors.",
+          "function": "check_compiled"
         },
         {
-          "id": "objects",
-          "label": "Required typed objects"
+          "id": "circle-A",
+          "label": "A circle represents the classroom (A).",
+          "function": "check_classroom_circle"
         },
         {
-          "id": "labels",
-          "label": "Labels on all requested objects"
+          "id": "circle-B",
+          "label": "A circle represents the grade (B).",
+          "function": "check_grade_circle"
+        },
+        {
+          "id": "circle-C",
+          "label": "A circle represents the school (C).",
+          "function": "check_school_circle"
+        },
+        {
+          "id": "label-A",
+          "label": "The classroom circle is labeled A.",
+          "function": "check_classroom_label"
+        },
+        {
+          "id": "label-B",
+          "label": "The grade circle is labeled B.",
+          "function": "check_grade_label"
+        },
+        {
+          "id": "label-C",
+          "label": "The school circle is labeled C.",
+          "function": "check_school_label"
         },
         {
           "id": "Subset-A-B",
-          "label": "Subset(A, B)"
+          "label": "The classroom circle (A) is completely inside the grade circle (B).",
+          "function": "check_classroom_inside_grade"
         },
         {
           "id": "Subset-B-C",
-          "label": "Subset(B, C)"
-        },
-        {
-          "id": "object-set",
-          "label": "Exactly the three requested sets"
-        },
-        {
-          "id": "visible-labels",
-          "label": "Nonempty labels"
-        },
-        {
-          "id": "consistent-relations",
-          "label": "All declared relationships agree with the geometry"
+          "label": "The grade circle (B) is completely inside the school circle (C).",
+          "function": "check_grade_inside_school"
         }
       ]
     },
@@ -129,131 +274,173 @@
       "criteria": [
         {
           "id": "compiled",
-          "label": "Successful diagram compilation"
+          "label": "Your diagram runs without errors.",
+          "function": "check_compiled"
         },
         {
-          "id": "objects",
-          "label": "Required typed objects"
+          "id": "circle-U",
+          "label": "A circle represents the school (U).",
+          "function": "check_school_circle"
         },
         {
-          "id": "labels",
-          "label": "Labels on all requested objects"
+          "id": "circle-A",
+          "label": "A circle represents the Art Club (A).",
+          "function": "check_art_circle"
+        },
+        {
+          "id": "circle-B",
+          "label": "A circle represents the Music Club (B).",
+          "function": "check_music_circle"
+        },
+        {
+          "id": "circle-C",
+          "label": "A circle represents the Science Club (C).",
+          "function": "check_science_circle"
+        },
+        {
+          "id": "students",
+          "label": "Four dots represent the four students.",
+          "function": "check_students"
+        },
+        {
+          "id": "circle-labels",
+          "label": "Each circle has a visible label.",
+          "function": "check_circle_labels"
+        },
+        {
+          "id": "student-labels",
+          "label": "Each student has a visible label.",
+          "function": "check_student_labels"
         },
         {
           "id": "Subset-A-U",
-          "label": "Subset(A, U)"
+          "label": "The Art Club circle is completely inside the school circle.",
+          "function": "check_art_inside_school"
         },
         {
           "id": "Subset-B-U",
-          "label": "Subset(B, U)"
+          "label": "The Music Club circle is completely inside the school circle.",
+          "function": "check_music_inside_school"
         },
         {
           "id": "Subset-C-U",
-          "label": "Subset(C, U)"
+          "label": "The Science Club circle is completely inside the school circle.",
+          "function": "check_science_inside_school"
         },
         {
           "id": "Intersecting-A-B",
-          "label": "Intersecting(A, B)"
+          "label": "The Art and Music circles partially overlap.",
+          "function": "check_art_overlaps_music"
         },
         {
           "id": "Intersecting-B-C",
-          "label": "Intersecting(B, C)"
+          "label": "The Music and Science circles partially overlap.",
+          "function": "check_music_overlaps_science"
         },
         {
           "id": "Disjoint-A-C",
-          "label": "Disjoint(A, C)"
+          "label": "The Art and Science circles do not overlap.",
+          "function": "check_art_separate_from_science"
         },
         {
-          "id": "In-p_0-U",
-          "label": "In(p_0, U)"
+          "id": "no-nesting",
+          "label": "No club circle is completely inside another club circle.",
+          "function": "check_no_nesting"
         },
         {
-          "id": "In-p_1-U",
-          "label": "In(p_1, U)"
-        },
-        {
-          "id": "In-p_2-U",
-          "label": "In(p_2, U)"
-        },
-        {
-          "id": "In-p_3-U",
-          "label": "In(p_3, U)"
+          "id": "students-in-school",
+          "label": "All four students are inside the school circle.",
+          "function": "check_students_in_school"
         },
         {
           "id": "In-p_0-A",
-          "label": "In(p_0, A)"
+          "label": "Student p_0 is inside the Art circle.",
+          "function": "check_p_0_inside_art"
         },
         {
           "id": "NotIn-p_0-B",
-          "label": "NotIn(p_0, B)"
+          "label": "Student p_0 is outside the Music circle.",
+          "function": "check_p_0_outside_music"
         },
         {
           "id": "NotIn-p_0-C",
-          "label": "NotIn(p_0, C)"
+          "label": "Student p_0 is outside the Science circle.",
+          "function": "check_p_0_outside_science"
         },
         {
           "id": "In-p_1-A",
-          "label": "In(p_1, A)"
+          "label": "Student p_1 is inside the Art circle.",
+          "function": "check_p_1_inside_art"
         },
         {
           "id": "In-p_1-B",
-          "label": "In(p_1, B)"
+          "label": "Student p_1 is inside the Music circle.",
+          "function": "check_p_1_inside_music"
         },
         {
           "id": "NotIn-p_1-C",
-          "label": "NotIn(p_1, C)"
+          "label": "Student p_1 is outside the Science circle.",
+          "function": "check_p_1_outside_science"
         },
         {
           "id": "NotIn-p_2-A",
-          "label": "NotIn(p_2, A)"
+          "label": "Student p_2 is outside the Art circle.",
+          "function": "check_p_2_outside_art"
         },
         {
           "id": "In-p_2-B",
-          "label": "In(p_2, B)"
+          "label": "Student p_2 is inside the Music circle.",
+          "function": "check_p_2_inside_music"
         },
         {
           "id": "In-p_2-C",
-          "label": "In(p_2, C)"
+          "label": "Student p_2 is inside the Science circle.",
+          "function": "check_p_2_inside_science"
         },
         {
           "id": "NotIn-p_3-A",
-          "label": "NotIn(p_3, A)"
+          "label": "Student p_3 is outside the Art circle.",
+          "function": "check_p_3_outside_art"
         },
         {
           "id": "NotIn-p_3-B",
-          "label": "NotIn(p_3, B)"
+          "label": "Student p_3 is outside the Music circle.",
+          "function": "check_p_3_outside_music"
         },
         {
           "id": "In-p_3-C",
-          "label": "In(p_3, C)"
+          "label": "Student p_3 is inside the Science circle.",
+          "function": "check_p_3_inside_science"
         },
         {
-          "id": "object-set",
-          "label": "Exactly the eight requested objects"
+          "id": "membership-in",
+          "label": "Your program explicitly states which clubs each student belongs to.",
+          "function": "check_membership_in"
         },
         {
-          "id": "visible-labels",
-          "label": "Nonempty labels"
+          "id": "membership-out",
+          "label": "Your program explicitly states which clubs each student does not belong to.",
+          "function": "check_membership_out"
         },
         {
           "id": "consistent-relations",
-          "label": "All declared relationships agree with the geometry"
-        },
-        {
-          "id": "source-evidence",
-          "label": "Source matches the compiled diagram"
+          "label": "Your program contains no conflicting statements about club memberships.",
+          "function": "check_consistent_relations"
         },
         {
           "id": "indexed-points",
-          "label": "Indexed declaration creates all four points"
+          "label": "You use indexed statements to create the four students.",
+          "function": "check_indexed_points"
         },
         {
           "id": "indexed-relations",
-          "label": "Indexed predicates express repeated relationships"
+          "label": "You use indexed statements to describe repeated membership patterns.",
+          "function": "check_indexed_relations"
         },
         {
           "id": "where",
-          "label": "A where condition contributes required objects or relationships"
+          "label": "You use at least one `where` condition to select the intended students.",
+          "function": "check_where"
         }
       ]
     },
@@ -263,24 +450,104 @@
       "difficulty": "easy",
       "criteria": [
         {
+          "id": "program",
+          "label": "Your article runs without errors.",
+          "function": "checkProgram"
+        },
+        {
           "id": "controls",
-          "label": "Two independent quantity and unit-price sliders"
+          "label": "The quantity slider appears under “Choose Your Quantity.”",
+          "function": "checkQuantityPlacement"
         },
         {
-          "id": "placement",
-          "label": "Controls and results appear in the supplied article sections"
+          "id": "quantity-value",
+          "label": "The quantity slider starts at 0.",
+          "function": "checkQuantityStart"
         },
         {
-          "id": "reactive-declarations",
-          "label": "Live calculations use reactive expressions"
+          "id": "quantity-min",
+          "label": "The minimum quantity is 0.",
+          "function": "checkQuantityMin"
         },
         {
-          "id": "visible-controls",
-          "label": "Both sliders remain available while values change"
+          "id": "quantity-max",
+          "label": "The maximum quantity is 10.",
+          "function": "checkQuantityMax"
+        },
+        {
+          "id": "quantity-step",
+          "label": "The quantity slider moves in steps of 1.",
+          "function": "checkQuantityStep"
+        },
+        {
+          "id": "price-placement",
+          "label": "The price slider appears under “Set the Unit Price.”",
+          "function": "checkPricePlacement"
+        },
+        {
+          "id": "price-value",
+          "label": "The price slider starts at $5.",
+          "function": "checkPriceStart"
+        },
+        {
+          "id": "price-min",
+          "label": "The minimum price is $1.",
+          "function": "checkPriceMin"
+        },
+        {
+          "id": "price-max",
+          "label": "The maximum price is $20.",
+          "function": "checkPriceMax"
+        },
+        {
+          "id": "price-step",
+          "label": "The price slider moves in steps of $1.",
+          "function": "checkPriceStep"
+        },
+        {
+          "id": "independent-price",
+          "label": "Changing the quantity does not change the selected price.",
+          "function": "checkIndependentPrice"
+        },
+        {
+          "id": "independent-quantity",
+          "label": "Changing the price does not change the selected quantity.",
+          "function": "checkIndependentQuantity"
+        },
+        {
+          "id": "display-quantity",
+          "label": "The displayed quantity matches the quantity slider.",
+          "function": "checkDisplayedQuantity"
+        },
+        {
+          "id": "display-price",
+          "label": "The displayed unit price matches the price slider.",
+          "function": "checkDisplayedPrice"
         },
         {
           "id": "reactive-results",
-          "label": "Quantity, price, and total update for every input combination"
+          "label": "The total cost equals the selected quantity multiplied by the unit price.",
+          "function": "checkTotal"
+        },
+        {
+          "id": "zero-total",
+          "label": "The total cost is $0 when the quantity is 0.",
+          "function": "checkZeroTotal"
+        },
+        {
+          "id": "quantity-updates-total",
+          "label": "Changing the quantity immediately updates the total cost.",
+          "function": "checkQuantityUpdatesTotal"
+        },
+        {
+          "id": "price-updates-total",
+          "label": "Changing the unit price immediately updates the total cost.",
+          "function": "checkPriceUpdatesTotal"
+        },
+        {
+          "id": "placement",
+          "label": "The quantity, unit price, and total cost remain visible under “Review Your Total.”",
+          "function": "checkResultPlacement"
         }
       ]
     },
@@ -290,36 +557,209 @@
       "difficulty": "hard",
       "criteria": [
         {
+          "id": "program",
+          "label": "Your article runs without errors.",
+          "function": "checkProgram"
+        },
+        {
           "id": "layout",
-          "label": "Three article stages and one shared pinned chart"
+          "label": "The article includes the three sections in the correct order — Overview, Focus, and Threshold.",
+          "function": "checkLayout"
+        },
+        {
+          "id": "pinned-chart",
+          "label": "The line chart stays visible on the right as readers scroll.",
+          "function": "checkPinnedChart"
         },
         {
           "id": "controls",
-          "label": "Independent category and threshold controls"
+          "label": "Both controls stay visible as readers scroll.",
+          "function": "checkControls"
         },
         {
-          "id": "reactive-declarations",
-          "label": "Live calculations use reactive expressions"
+          "id": "monthly-sales",
+          "label": "The chart shows sales over time.",
+          "function": "checkMonthlySales"
         },
         {
-          "id": "chart-stages",
-          "label": "Correct data and strict-threshold highlights in all three stages"
+          "id": "colors",
+          "label": "Different product categories are shown in different colors.",
+          "function": "checkCategoryColors"
         },
         {
           "id": "stage-name",
-          "label": "Current stage name follows scrolling"
+          "label": "The current section’s name is displayed correctly.",
+          "function": "checkStageName"
+        },
+        {
+          "id": "categories",
+          "label": "Readers can choose between Books, Games, and Music.",
+          "function": "checkCategoryOptions"
+        },
+        {
+          "id": "default-category",
+          "label": "Books is selected when the article first opens.",
+          "function": "checkDefaultCategory"
+        },
+        {
+          "id": "keep-target",
+          "label": "Changing the category does not reset the sales target.",
+          "function": "checkKeepTarget"
+        },
+        {
+          "id": "default-target",
+          "label": "The slider starts at $150.",
+          "function": "checkDefaultTarget"
+        },
+        {
+          "id": "min-target",
+          "label": "The minimum sales target is $0.",
+          "function": "checkMinimumTarget"
+        },
+        {
+          "id": "max-target",
+          "label": "The maximum sales target is $500.",
+          "function": "checkMaximumTarget"
+        },
+        {
+          "id": "target-step",
+          "label": "The slider moves in $10 increments.",
+          "function": "checkTargetStep"
+        },
+        {
+          "id": "keep-category",
+          "label": "Changing the sales target does not reset the selected category.",
+          "function": "checkKeepCategory"
+        },
+        {
+          "id": "overview-categories",
+          "label": "The chart shows all three product categories.",
+          "function": "checkOverviewCategories"
+        },
+        {
+          "id": "overview-months",
+          "label": "The chart shows all six months of sales for each category.",
+          "function": "checkOverviewMonths"
+        },
+        {
+          "id": "overview-highlights",
+          "label": "No months are highlighted.",
+          "function": "checkOverviewHighlights"
+        },
+        {
+          "id": "focus-category",
+          "label": "The chart shows only the selected category.",
+          "function": "checkFocusCategory"
+        },
+        {
+          "id": "focus-months",
+          "label": "All six months of sales remain visible.",
+          "function": "checkFocusMonths"
+        },
+        {
+          "id": "focus-highlights",
+          "label": "No months are highlighted.",
+          "function": "checkFocusHighlights"
+        },
+        {
+          "id": "threshold-category",
+          "label": "The chart shows only the selected category.",
+          "function": "checkThresholdCategory"
+        },
+        {
+          "id": "threshold-months",
+          "label": "All six months of sales remain visible.",
+          "function": "checkThresholdMonths"
+        },
+        {
+          "id": "above-target",
+          "label": "Every month with sales above the target is highlighted.",
+          "function": "checkAboveTarget"
+        },
+        {
+          "id": "chart-stages",
+          "label": "Months with sales equal to the target are not highlighted.",
+          "function": "checkEqualTarget"
+        },
+        {
+          "id": "below-target",
+          "label": "Months with sales below the target are not highlighted.",
+          "function": "checkBelowTarget"
+        },
+        {
+          "id": "highlight-count",
+          "label": "The displayed number of highlighted months is correct.",
+          "function": "checkHighlightCount"
         },
         {
           "id": "highlight-summary",
-          "label": "Threshold-only highlighted count and sales total"
+          "label": "The displayed combined sales of highlighted months are correct.",
+          "function": "checkHighlightTotal"
+        },
+        {
+          "id": "zero-count",
+          "label": "When no months exceed the target, the displayed count is zero.",
+          "function": "checkZeroCount"
+        },
+        {
+          "id": "zero-total",
+          "label": "When no months exceed the target, the displayed total is $0.",
+          "function": "checkZeroTotal"
         },
         {
           "id": "empty-message",
-          "label": "One empty-highlight message, only when needed"
+          "label": "When no months exceed the target, “No sales exceed the threshold.” appears exactly once.",
+          "function": "checkEmptyMessage"
         },
         {
-          "id": "state-preservation",
-          "label": "Controls remain independent across forward and backward stages"
+          "id": "hide-message",
+          "label": "The message disappears when at least one month exceeds the target.",
+          "function": "checkHideMessage"
+        },
+        {
+          "id": "threshold-count",
+          "label": "The highlighted count appears only in Threshold.",
+          "function": "checkThresholdCount"
+        },
+        {
+          "id": "threshold-total",
+          "label": "The combined sales total appears only in Threshold.",
+          "function": "checkThresholdTotal"
+        },
+        {
+          "id": "threshold-message",
+          "label": "The message appears only in Threshold.",
+          "function": "checkThresholdMessage"
+        },
+        {
+          "id": "scroll-forward",
+          "label": "Scrolling forward updates the chart to match the current section.",
+          "function": "checkScrollForward"
+        },
+        {
+          "id": "scroll-back",
+          "label": "Scrolling backward updates the chart to match the current section.",
+          "function": "checkScrollBack"
+        },
+        {
+          "id": "scroll-category",
+          "label": "Scrolling does not reset the selected category.",
+          "function": "checkScrollCategory"
+        },
+        {
+          "id": "scroll-target",
+          "label": "Scrolling does not reset the sales target.",
+          "function": "checkScrollTarget"
+        },
+        {
+          "id": "change-category",
+          "label": "Changing the category updates the chart without leaving the current section.",
+          "function": "checkChangeCategory"
+        },
+        {
+          "id": "change-target",
+          "label": "Changing the sales target updates the highlights without leaving the current section.",
+          "function": "checkChangeTarget"
         }
       ]
     }

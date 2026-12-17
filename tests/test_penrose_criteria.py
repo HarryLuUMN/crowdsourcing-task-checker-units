@@ -19,65 +19,74 @@ class EasyPenroseCriteria(PenroseCriterionSupport, unittest.TestCase):
         self.result = {"ok": False, "error": {"type": "CompileError", "message": "Unknown set D."}}
         self.assert_criterion("compiled", False)
 
-    @criterion_case("penrose-nested-v1", "objects", "pass")
-    def test_objects_pass(self):
-        self.assert_criterion("objects", True)
+    @criterion_case("penrose-nested-v1", "circle-A", "pass")
+    def test_classroom_circle_pass(self):
+        self.assert_criterion("circle-A", True)
 
-    @criterion_case("penrose-nested-v1", "objects", "fail")
-    def test_objects_fail(self):
+    @criterion_case("penrose-nested-v1", "circle-A", "fail")
+    def test_classroom_circle_fail(self):
         self.result["evidence"]["objects"]["A"] = "Point"
-        self.assert_criterion("objects", False)
+        self.assert_criterion("circle-A", False)
 
-    @criterion_case("penrose-nested-v1", "labels", "pass")
-    def test_labels_pass(self):
-        self.assert_criterion("labels", True)
+    @criterion_case("penrose-nested-v1", "circle-B", "pass")
+    def test_grade_circle_pass(self):
+        self.assert_criterion("circle-B", True)
 
-    @criterion_case("penrose-nested-v1", "labels", "fail")
-    def test_labels_fail(self):
-        self.result["evidence"]["labels"]["B"] = ""
-        self.assert_criterion("labels", False)
+    @criterion_case("penrose-nested-v1", "circle-B", "fail")
+    def test_grade_circle_fail(self):
+        self.result["evidence"]["objects"]["B"] = "Point"
+        self.assert_criterion("circle-B", False)
 
-    @criterion_case("penrose-nested-v1", "object-set", "pass")
-    def test_object_set_pass(self):
-        self.assert_criterion("object-set", True)
+    @criterion_case("penrose-nested-v1", "circle-C", "pass")
+    def test_school_circle_pass(self):
+        self.assert_criterion("circle-C", True)
 
-    @criterion_case("penrose-nested-v1", "object-set", "fail")
-    def test_object_set_fail(self):
-        self.result["evidence"]["objects"]["extra"] = "Set"
-        self.assert_criterion("object-set", False)
+    @criterion_case("penrose-nested-v1", "circle-C", "fail")
+    def test_school_circle_fail(self):
+        self.result["evidence"]["objects"]["C"] = "Point"
+        self.assert_criterion("circle-C", False)
 
-    @criterion_case("penrose-nested-v1", "visible-labels", "pass")
-    def test_visible_labels_pass(self):
-        self.assert_criterion("visible-labels", True)
+    @criterion_case("penrose-nested-v1", "label-A", "pass")
+    def test_classroom_label_pass(self):
+        self.assert_criterion("label-A", True)
 
-    @criterion_case("penrose-nested-v1", "visible-labels", "fail")
-    def test_visible_labels_fail(self):
-        self.result["evidence"]["labels"]["C"] = ""
-        self.assert_criterion("visible-labels", False)
+    @criterion_case("penrose-nested-v1", "label-A", "fail")
+    def test_classroom_label_fail(self):
+        self.result["evidence"]["labels"]["A"] = "wrong label"
+        self.assert_criterion("label-A", False)
 
-    @criterion_case("penrose-nested-v1", "consistent-relations", "pass")
-    def test_consistent_relations_pass(self):
-        self.assert_criterion("consistent-relations", True)
+    @criterion_case("penrose-nested-v1", "label-B", "pass")
+    def test_grade_label_pass(self):
+        self.assert_criterion("label-B", True)
 
-    @criterion_case("penrose-nested-v1", "consistent-relations", "fail")
-    def test_consistent_relations_fail(self):
-        self.result["evidence"]["predicates"].append({"name": "Disjoint", "args": ["A", "C"]})
-        self.assert_criterion("consistent-relations", False)
+    @criterion_case("penrose-nested-v1", "label-B", "fail")
+    def test_grade_label_fail(self):
+        self.result["evidence"]["labels"]["B"] = "wrong label"
+        self.assert_criterion("label-B", False)
+
+    @criterion_case("penrose-nested-v1", "label-C", "pass")
+    def test_school_label_pass(self):
+        self.assert_criterion("label-C", True)
+
+    @criterion_case("penrose-nested-v1", "label-C", "fail")
+    def test_school_label_fail(self):
+        self.result["evidence"]["labels"]["C"] = "wrong label"
+        self.assert_criterion("label-C", False)
 
     @criterion_case("penrose-nested-v1", "Subset-A-B", "pass")
-    def test_subset_a_b_pass(self):
+    def test_classroom_inside_grade_pass(self):
         self.assert_relation_case("Subset", "A", "B", True)
 
     @criterion_case("penrose-nested-v1", "Subset-A-B", "fail")
-    def test_subset_a_b_fail(self):
+    def test_classroom_inside_grade_fail(self):
         self.assert_relation_case("Subset", "A", "B", False)
 
     @criterion_case("penrose-nested-v1", "Subset-B-C", "pass")
-    def test_subset_b_c_pass(self):
+    def test_grade_inside_school_pass(self):
         self.assert_relation_case("Subset", "B", "C", True)
 
     @criterion_case("penrose-nested-v1", "Subset-B-C", "fail")
-    def test_subset_b_c_fail(self):
+    def test_grade_inside_school_fail(self):
         self.assert_relation_case("Subset", "B", "C", False)
 
 
@@ -95,41 +104,252 @@ class HardPenroseCriteria(PenroseCriterionSupport, unittest.TestCase):
         self.result = {"ok": False, "error": {"type": "CompileError", "message": "Unknown point p_4."}}
         self.assert_criterion("compiled", False)
 
-    @criterion_case("penrose-regions-v1", "objects", "pass")
-    def test_objects_pass(self):
-        self.assert_criterion("objects", True)
+    @criterion_case("penrose-regions-v1", "circle-U", "pass")
+    def test_school_circle_pass(self):
+        self.assert_criterion("circle-U", True)
 
-    @criterion_case("penrose-regions-v1", "objects", "fail")
-    def test_objects_fail(self):
-        self.result["evidence"]["objects"]["p_0"] = "Set"
-        self.assert_criterion("objects", False)
+    @criterion_case("penrose-regions-v1", "circle-U", "fail")
+    def test_school_circle_fail(self):
+        self.result["evidence"]["objects"]["U"] = "Point"
+        self.assert_criterion("circle-U", False)
 
-    @criterion_case("penrose-regions-v1", "labels", "pass")
-    def test_labels_pass(self):
-        self.assert_criterion("labels", True)
+    @criterion_case("penrose-regions-v1", "circle-A", "pass")
+    def test_art_circle_pass(self):
+        self.assert_criterion("circle-A", True)
 
-    @criterion_case("penrose-regions-v1", "labels", "fail")
-    def test_labels_fail(self):
-        self.result["evidence"]["labels"]["p_3"] = ""
-        self.assert_criterion("labels", False)
+    @criterion_case("penrose-regions-v1", "circle-A", "fail")
+    def test_art_circle_fail(self):
+        self.result["evidence"]["objects"]["A"] = "Point"
+        self.assert_criterion("circle-A", False)
 
-    @criterion_case("penrose-regions-v1", "object-set", "pass")
-    def test_object_set_pass(self):
-        self.assert_criterion("object-set", True)
+    @criterion_case("penrose-regions-v1", "circle-B", "pass")
+    def test_music_circle_pass(self):
+        self.assert_criterion("circle-B", True)
 
-    @criterion_case("penrose-regions-v1", "object-set", "fail")
-    def test_object_set_fail(self):
-        self.result["evidence"]["objects"]["extra"] = "Set"
-        self.assert_criterion("object-set", False)
+    @criterion_case("penrose-regions-v1", "circle-B", "fail")
+    def test_music_circle_fail(self):
+        self.result["evidence"]["objects"]["B"] = "Point"
+        self.assert_criterion("circle-B", False)
 
-    @criterion_case("penrose-regions-v1", "visible-labels", "pass")
-    def test_visible_labels_pass(self):
-        self.assert_criterion("visible-labels", True)
+    @criterion_case("penrose-regions-v1", "circle-C", "pass")
+    def test_science_circle_pass(self):
+        self.assert_criterion("circle-C", True)
 
-    @criterion_case("penrose-regions-v1", "visible-labels", "fail")
-    def test_visible_labels_fail(self):
-        self.result["evidence"]["labels"]["U"] = ""
-        self.assert_criterion("visible-labels", False)
+    @criterion_case("penrose-regions-v1", "circle-C", "fail")
+    def test_science_circle_fail(self):
+        self.result["evidence"]["objects"]["C"] = "Point"
+        self.assert_criterion("circle-C", False)
+
+    @criterion_case("penrose-regions-v1", "students", "pass")
+    def test_students_pass(self):
+        self.assert_criterion("students", True)
+
+    @criterion_case("penrose-regions-v1", "students", "fail")
+    def test_students_fail(self):
+        del self.result["evidence"]["shapes"]["p_2"]
+        self.assert_criterion("students", False)
+
+    @criterion_case("penrose-regions-v1", "circle-labels", "pass")
+    def test_circle_labels_pass(self):
+        self.assert_criterion("circle-labels", True)
+
+    @criterion_case("penrose-regions-v1", "circle-labels", "fail")
+    def test_circle_labels_fail(self):
+        self.result["evidence"]["labels"]["C"] = "   "
+        self.assert_criterion("circle-labels", False)
+
+    @criterion_case("penrose-regions-v1", "student-labels", "pass")
+    def test_student_labels_pass(self):
+        self.assert_criterion("student-labels", True)
+
+    @criterion_case("penrose-regions-v1", "student-labels", "fail")
+    def test_student_labels_fail(self):
+        self.result["evidence"]["labels"]["p_3"] = None
+        self.assert_criterion("student-labels", False)
+
+    @criterion_case("penrose-regions-v1", "Subset-A-U", "pass")
+    def test_art_inside_school_pass(self):
+        self.assert_relation_case("Subset", "A", "U", True)
+
+    @criterion_case("penrose-regions-v1", "Subset-A-U", "fail")
+    def test_art_inside_school_fail(self):
+        self.assert_relation_case("Subset", "A", "U", False)
+
+    @criterion_case("penrose-regions-v1", "Subset-B-U", "pass")
+    def test_music_inside_school_pass(self):
+        self.assert_relation_case("Subset", "B", "U", True)
+
+    @criterion_case("penrose-regions-v1", "Subset-B-U", "fail")
+    def test_music_inside_school_fail(self):
+        self.assert_relation_case("Subset", "B", "U", False)
+
+    @criterion_case("penrose-regions-v1", "Subset-C-U", "pass")
+    def test_science_inside_school_pass(self):
+        self.assert_relation_case("Subset", "C", "U", True)
+
+    @criterion_case("penrose-regions-v1", "Subset-C-U", "fail")
+    def test_science_inside_school_fail(self):
+        self.assert_relation_case("Subset", "C", "U", False)
+
+    @criterion_case("penrose-regions-v1", "Intersecting-A-B", "pass")
+    def test_art_overlaps_music_pass(self):
+        self.assert_relation_case("Intersecting", "A", "B", True)
+
+    @criterion_case("penrose-regions-v1", "Intersecting-A-B", "fail")
+    def test_art_overlaps_music_fail(self):
+        self.assert_relation_case("Intersecting", "A", "B", False)
+
+    @criterion_case("penrose-regions-v1", "Intersecting-B-C", "pass")
+    def test_music_overlaps_science_pass(self):
+        self.assert_relation_case("Intersecting", "B", "C", True)
+
+    @criterion_case("penrose-regions-v1", "Intersecting-B-C", "fail")
+    def test_music_overlaps_science_fail(self):
+        self.assert_relation_case("Intersecting", "B", "C", False)
+
+    @criterion_case("penrose-regions-v1", "Disjoint-A-C", "pass")
+    def test_art_separate_from_science_pass(self):
+        self.assert_relation_case("Disjoint", "A", "C", True)
+
+    @criterion_case("penrose-regions-v1", "Disjoint-A-C", "fail")
+    def test_art_separate_from_science_fail(self):
+        self.assert_relation_case("Disjoint", "A", "C", False)
+
+    @criterion_case("penrose-regions-v1", "no-nesting", "pass")
+    def test_no_nesting_pass(self):
+        self.assert_criterion("no-nesting", True)
+
+    @criterion_case("penrose-regions-v1", "no-nesting", "fail")
+    def test_no_nesting_fail(self):
+        shapes = self.result["evidence"]["shapes"]
+        shapes["A"]["center"] = shapes["B"]["center"]
+        shapes["A"]["radius"] = shapes["B"]["radius"] / 2
+        self.assert_criterion("no-nesting", False)
+
+    @criterion_case("penrose-regions-v1", "students-in-school", "pass")
+    def test_students_in_school_pass(self):
+        self.assert_criterion("students-in-school", True)
+
+    @criterion_case("penrose-regions-v1", "students-in-school", "fail")
+    def test_students_in_school_fail(self):
+        self.result["evidence"]["shapes"]["p_2"]["center"] = [10000, 10000]
+        self.assert_criterion("students-in-school", False)
+
+    @criterion_case("penrose-regions-v1", "In-p_0-A", "pass")
+    def test_p_0_inside_art_pass(self):
+        self.assert_relation_case("In", "p_0", "A", True)
+
+    @criterion_case("penrose-regions-v1", "In-p_0-A", "fail")
+    def test_p_0_inside_art_fail(self):
+        self.assert_relation_case("In", "p_0", "A", False)
+
+    @criterion_case("penrose-regions-v1", "NotIn-p_0-B", "pass")
+    def test_p_0_outside_music_pass(self):
+        self.assert_relation_case("NotIn", "p_0", "B", True)
+
+    @criterion_case("penrose-regions-v1", "NotIn-p_0-B", "fail")
+    def test_p_0_outside_music_fail(self):
+        self.assert_relation_case("NotIn", "p_0", "B", False)
+
+    @criterion_case("penrose-regions-v1", "NotIn-p_0-C", "pass")
+    def test_p_0_outside_science_pass(self):
+        self.assert_relation_case("NotIn", "p_0", "C", True)
+
+    @criterion_case("penrose-regions-v1", "NotIn-p_0-C", "fail")
+    def test_p_0_outside_science_fail(self):
+        self.assert_relation_case("NotIn", "p_0", "C", False)
+
+    @criterion_case("penrose-regions-v1", "In-p_1-A", "pass")
+    def test_p_1_inside_art_pass(self):
+        self.assert_relation_case("In", "p_1", "A", True)
+
+    @criterion_case("penrose-regions-v1", "In-p_1-A", "fail")
+    def test_p_1_inside_art_fail(self):
+        self.assert_relation_case("In", "p_1", "A", False)
+
+    @criterion_case("penrose-regions-v1", "In-p_1-B", "pass")
+    def test_p_1_inside_music_pass(self):
+        self.assert_relation_case("In", "p_1", "B", True)
+
+    @criterion_case("penrose-regions-v1", "In-p_1-B", "fail")
+    def test_p_1_inside_music_fail(self):
+        self.assert_relation_case("In", "p_1", "B", False)
+
+    @criterion_case("penrose-regions-v1", "NotIn-p_1-C", "pass")
+    def test_p_1_outside_science_pass(self):
+        self.assert_relation_case("NotIn", "p_1", "C", True)
+
+    @criterion_case("penrose-regions-v1", "NotIn-p_1-C", "fail")
+    def test_p_1_outside_science_fail(self):
+        self.assert_relation_case("NotIn", "p_1", "C", False)
+
+    @criterion_case("penrose-regions-v1", "NotIn-p_2-A", "pass")
+    def test_p_2_outside_art_pass(self):
+        self.assert_relation_case("NotIn", "p_2", "A", True)
+
+    @criterion_case("penrose-regions-v1", "NotIn-p_2-A", "fail")
+    def test_p_2_outside_art_fail(self):
+        self.assert_relation_case("NotIn", "p_2", "A", False)
+
+    @criterion_case("penrose-regions-v1", "In-p_2-B", "pass")
+    def test_p_2_inside_music_pass(self):
+        self.assert_relation_case("In", "p_2", "B", True)
+
+    @criterion_case("penrose-regions-v1", "In-p_2-B", "fail")
+    def test_p_2_inside_music_fail(self):
+        self.assert_relation_case("In", "p_2", "B", False)
+
+    @criterion_case("penrose-regions-v1", "In-p_2-C", "pass")
+    def test_p_2_inside_science_pass(self):
+        self.assert_relation_case("In", "p_2", "C", True)
+
+    @criterion_case("penrose-regions-v1", "In-p_2-C", "fail")
+    def test_p_2_inside_science_fail(self):
+        self.assert_relation_case("In", "p_2", "C", False)
+
+    @criterion_case("penrose-regions-v1", "NotIn-p_3-A", "pass")
+    def test_p_3_outside_art_pass(self):
+        self.assert_relation_case("NotIn", "p_3", "A", True)
+
+    @criterion_case("penrose-regions-v1", "NotIn-p_3-A", "fail")
+    def test_p_3_outside_art_fail(self):
+        self.assert_relation_case("NotIn", "p_3", "A", False)
+
+    @criterion_case("penrose-regions-v1", "NotIn-p_3-B", "pass")
+    def test_p_3_outside_music_pass(self):
+        self.assert_relation_case("NotIn", "p_3", "B", True)
+
+    @criterion_case("penrose-regions-v1", "NotIn-p_3-B", "fail")
+    def test_p_3_outside_music_fail(self):
+        self.assert_relation_case("NotIn", "p_3", "B", False)
+
+    @criterion_case("penrose-regions-v1", "In-p_3-C", "pass")
+    def test_p_3_inside_science_pass(self):
+        self.assert_relation_case("In", "p_3", "C", True)
+
+    @criterion_case("penrose-regions-v1", "In-p_3-C", "fail")
+    def test_p_3_inside_science_fail(self):
+        self.assert_relation_case("In", "p_3", "C", False)
+
+    @criterion_case("penrose-regions-v1", "membership-in", "pass")
+    def test_membership_in_pass(self):
+        self.assert_criterion("membership-in", True)
+
+    @criterion_case("penrose-regions-v1", "membership-in", "fail")
+    def test_membership_in_fail(self):
+        self.source = self.source.replace("In(p_i, A) for i in [0, 1]", "In(p_1, A)")
+        self.result["evidence"]["predicates"].remove({"name": "In", "args": ["p_0", "A"]})
+        self.assert_criterion("membership-in", False)
+
+    @criterion_case("penrose-regions-v1", "membership-out", "pass")
+    def test_membership_out_pass(self):
+        self.assert_criterion("membership-out", True)
+
+    @criterion_case("penrose-regions-v1", "membership-out", "fail")
+    def test_membership_out_fail(self):
+        self.source = self.source.replace("NotIn(p_i, C) for i in [0, 1]", "NotIn(p_1, C)")
+        self.result["evidence"]["predicates"].remove({"name": "NotIn", "args": ["p_0", "C"]})
+        self.assert_criterion("membership-out", False)
 
     @criterion_case("penrose-regions-v1", "consistent-relations", "pass")
     def test_consistent_relations_pass(self):
@@ -137,17 +357,9 @@ class HardPenroseCriteria(PenroseCriterionSupport, unittest.TestCase):
 
     @criterion_case("penrose-regions-v1", "consistent-relations", "fail")
     def test_consistent_relations_fail(self):
+        self.source += "\nIn(p_0, C)\n"
         self.result["evidence"]["predicates"].append({"name": "In", "args": ["p_0", "C"]})
         self.assert_criterion("consistent-relations", False)
-
-    @criterion_case("penrose-regions-v1", "source-evidence", "pass")
-    def test_source_evidence_pass(self):
-        self.assert_criterion("source-evidence", True)
-
-    @criterion_case("penrose-regions-v1", "source-evidence", "fail")
-    def test_source_evidence_fail(self):
-        self.source += "\nIn(p_0, C)\n"
-        self.assert_criterion("source-evidence", False)
 
     @criterion_case("penrose-regions-v1", "indexed-points", "pass")
     def test_indexed_points_pass(self):
@@ -177,182 +389,6 @@ class HardPenroseCriteria(PenroseCriterionSupport, unittest.TestCase):
             "NotIn(p_i, B) for i in [0, 3] where i == 0 || i == 3",
             "NotIn(p_0, B)\nNotIn(p_3, B)")
         self.assert_criterion("where", False)
-
-    @criterion_case("penrose-regions-v1", "Subset-A-U", "pass")
-    def test_subset_a_u_pass(self):
-        self.assert_relation_case("Subset", "A", "U", True)
-
-    @criterion_case("penrose-regions-v1", "Subset-A-U", "fail")
-    def test_subset_a_u_fail(self):
-        self.assert_relation_case("Subset", "A", "U", False)
-
-    @criterion_case("penrose-regions-v1", "Subset-B-U", "pass")
-    def test_subset_b_u_pass(self):
-        self.assert_relation_case("Subset", "B", "U", True)
-
-    @criterion_case("penrose-regions-v1", "Subset-B-U", "fail")
-    def test_subset_b_u_fail(self):
-        self.assert_relation_case("Subset", "B", "U", False)
-
-    @criterion_case("penrose-regions-v1", "Subset-C-U", "pass")
-    def test_subset_c_u_pass(self):
-        self.assert_relation_case("Subset", "C", "U", True)
-
-    @criterion_case("penrose-regions-v1", "Subset-C-U", "fail")
-    def test_subset_c_u_fail(self):
-        self.assert_relation_case("Subset", "C", "U", False)
-
-    @criterion_case("penrose-regions-v1", "Intersecting-A-B", "pass")
-    def test_intersecting_a_b_pass(self):
-        self.assert_relation_case("Intersecting", "A", "B", True)
-
-    @criterion_case("penrose-regions-v1", "Intersecting-A-B", "fail")
-    def test_intersecting_a_b_fail(self):
-        self.assert_relation_case("Intersecting", "A", "B", False)
-
-    @criterion_case("penrose-regions-v1", "Intersecting-B-C", "pass")
-    def test_intersecting_b_c_pass(self):
-        self.assert_relation_case("Intersecting", "B", "C", True)
-
-    @criterion_case("penrose-regions-v1", "Intersecting-B-C", "fail")
-    def test_intersecting_b_c_fail(self):
-        self.assert_relation_case("Intersecting", "B", "C", False)
-
-    @criterion_case("penrose-regions-v1", "Disjoint-A-C", "pass")
-    def test_disjoint_a_c_pass(self):
-        self.assert_relation_case("Disjoint", "A", "C", True)
-
-    @criterion_case("penrose-regions-v1", "Disjoint-A-C", "fail")
-    def test_disjoint_a_c_fail(self):
-        self.assert_relation_case("Disjoint", "A", "C", False)
-
-    @criterion_case("penrose-regions-v1", "In-p_0-U", "pass")
-    def test_in_p_0_u_pass(self):
-        self.assert_relation_case("In", "p_0", "U", True)
-
-    @criterion_case("penrose-regions-v1", "In-p_0-U", "fail")
-    def test_in_p_0_u_fail(self):
-        self.assert_relation_case("In", "p_0", "U", False)
-
-    @criterion_case("penrose-regions-v1", "In-p_1-U", "pass")
-    def test_in_p_1_u_pass(self):
-        self.assert_relation_case("In", "p_1", "U", True)
-
-    @criterion_case("penrose-regions-v1", "In-p_1-U", "fail")
-    def test_in_p_1_u_fail(self):
-        self.assert_relation_case("In", "p_1", "U", False)
-
-    @criterion_case("penrose-regions-v1", "In-p_2-U", "pass")
-    def test_in_p_2_u_pass(self):
-        self.assert_relation_case("In", "p_2", "U", True)
-
-    @criterion_case("penrose-regions-v1", "In-p_2-U", "fail")
-    def test_in_p_2_u_fail(self):
-        self.assert_relation_case("In", "p_2", "U", False)
-
-    @criterion_case("penrose-regions-v1", "In-p_3-U", "pass")
-    def test_in_p_3_u_pass(self):
-        self.assert_relation_case("In", "p_3", "U", True)
-
-    @criterion_case("penrose-regions-v1", "In-p_3-U", "fail")
-    def test_in_p_3_u_fail(self):
-        self.assert_relation_case("In", "p_3", "U", False)
-
-    @criterion_case("penrose-regions-v1", "In-p_0-A", "pass")
-    def test_in_p_0_a_pass(self):
-        self.assert_relation_case("In", "p_0", "A", True)
-
-    @criterion_case("penrose-regions-v1", "In-p_0-A", "fail")
-    def test_in_p_0_a_fail(self):
-        self.assert_relation_case("In", "p_0", "A", False)
-
-    @criterion_case("penrose-regions-v1", "NotIn-p_0-B", "pass")
-    def test_notin_p_0_b_pass(self):
-        self.assert_relation_case("NotIn", "p_0", "B", True)
-
-    @criterion_case("penrose-regions-v1", "NotIn-p_0-B", "fail")
-    def test_notin_p_0_b_fail(self):
-        self.assert_relation_case("NotIn", "p_0", "B", False)
-
-    @criterion_case("penrose-regions-v1", "NotIn-p_0-C", "pass")
-    def test_notin_p_0_c_pass(self):
-        self.assert_relation_case("NotIn", "p_0", "C", True)
-
-    @criterion_case("penrose-regions-v1", "NotIn-p_0-C", "fail")
-    def test_notin_p_0_c_fail(self):
-        self.assert_relation_case("NotIn", "p_0", "C", False)
-
-    @criterion_case("penrose-regions-v1", "In-p_1-A", "pass")
-    def test_in_p_1_a_pass(self):
-        self.assert_relation_case("In", "p_1", "A", True)
-
-    @criterion_case("penrose-regions-v1", "In-p_1-A", "fail")
-    def test_in_p_1_a_fail(self):
-        self.assert_relation_case("In", "p_1", "A", False)
-
-    @criterion_case("penrose-regions-v1", "In-p_1-B", "pass")
-    def test_in_p_1_b_pass(self):
-        self.assert_relation_case("In", "p_1", "B", True)
-
-    @criterion_case("penrose-regions-v1", "In-p_1-B", "fail")
-    def test_in_p_1_b_fail(self):
-        self.assert_relation_case("In", "p_1", "B", False)
-
-    @criterion_case("penrose-regions-v1", "NotIn-p_1-C", "pass")
-    def test_notin_p_1_c_pass(self):
-        self.assert_relation_case("NotIn", "p_1", "C", True)
-
-    @criterion_case("penrose-regions-v1", "NotIn-p_1-C", "fail")
-    def test_notin_p_1_c_fail(self):
-        self.assert_relation_case("NotIn", "p_1", "C", False)
-
-    @criterion_case("penrose-regions-v1", "NotIn-p_2-A", "pass")
-    def test_notin_p_2_a_pass(self):
-        self.assert_relation_case("NotIn", "p_2", "A", True)
-
-    @criterion_case("penrose-regions-v1", "NotIn-p_2-A", "fail")
-    def test_notin_p_2_a_fail(self):
-        self.assert_relation_case("NotIn", "p_2", "A", False)
-
-    @criterion_case("penrose-regions-v1", "In-p_2-B", "pass")
-    def test_in_p_2_b_pass(self):
-        self.assert_relation_case("In", "p_2", "B", True)
-
-    @criterion_case("penrose-regions-v1", "In-p_2-B", "fail")
-    def test_in_p_2_b_fail(self):
-        self.assert_relation_case("In", "p_2", "B", False)
-
-    @criterion_case("penrose-regions-v1", "In-p_2-C", "pass")
-    def test_in_p_2_c_pass(self):
-        self.assert_relation_case("In", "p_2", "C", True)
-
-    @criterion_case("penrose-regions-v1", "In-p_2-C", "fail")
-    def test_in_p_2_c_fail(self):
-        self.assert_relation_case("In", "p_2", "C", False)
-
-    @criterion_case("penrose-regions-v1", "NotIn-p_3-A", "pass")
-    def test_notin_p_3_a_pass(self):
-        self.assert_relation_case("NotIn", "p_3", "A", True)
-
-    @criterion_case("penrose-regions-v1", "NotIn-p_3-A", "fail")
-    def test_notin_p_3_a_fail(self):
-        self.assert_relation_case("NotIn", "p_3", "A", False)
-
-    @criterion_case("penrose-regions-v1", "NotIn-p_3-B", "pass")
-    def test_notin_p_3_b_pass(self):
-        self.assert_relation_case("NotIn", "p_3", "B", True)
-
-    @criterion_case("penrose-regions-v1", "NotIn-p_3-B", "fail")
-    def test_notin_p_3_b_fail(self):
-        self.assert_relation_case("NotIn", "p_3", "B", False)
-
-    @criterion_case("penrose-regions-v1", "In-p_3-C", "pass")
-    def test_in_p_3_c_pass(self):
-        self.assert_relation_case("In", "p_3", "C", True)
-
-    @criterion_case("penrose-regions-v1", "In-p_3-C", "fail")
-    def test_in_p_3_c_fail(self):
-        self.assert_relation_case("In", "p_3", "C", False)
 
 
 if __name__ == "__main__":

@@ -43,8 +43,8 @@
     {
       "id": "criterionId",
       "type": "promptString",
-      "description": "Exact criterion ID from criteria.json (for example: titles)",
-      "default": "titles"
+      "description": "Exact criterion ID from criteria.json (for example: chart-title)",
+      "default": "chart-title"
     },
     {
       "id": "idyllCase",
