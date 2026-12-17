@@ -4,40 +4,57 @@ const formatNumber = require('d3-format').format;
 function check(ast, data) {
   const article = {};
   const program = checkProgram(ast, article);
-  if (!program.passed) return [program];
-
-  const {quantity, price, states} = article;
-  const tests = [program, checkQuantityPlacement(quantity)];
-  if (quantity) {
-    tests.push(checkQuantityStart(quantity), checkQuantityMin(quantity),
-      checkQuantityMax(quantity), checkQuantityStep(quantity));
+  const tests = [program];
+  if (!program.passed) {
+    return tests;
   }
+
+  const quantity = article.quantity;
+  const price = article.price;
+  tests.push(checkQuantityPlacement(quantity));
+  if (quantity) {
+    tests.push(checkQuantityStart(quantity));
+    tests.push(checkQuantityMin(quantity));
+    tests.push(checkQuantityMax(quantity));
+    tests.push(checkQuantityStep(quantity));
+  }
+
   tests.push(checkPricePlacement(price));
   if (price) {
-    tests.push(checkPriceStart(price), checkPriceMin(price),
-      checkPriceMax(price), checkPriceStep(price));
+    tests.push(checkPriceStart(price));
+    tests.push(checkPriceMin(price));
+    tests.push(checkPriceMax(price));
+    tests.push(checkPriceStep(price));
   }
 
-  // Missing inputs have no meaningful combinations to try.
-  if (!quantity?.binding || !price?.binding) return tests;
-  tests.push(checkIndependentPrice(article), checkIndependentQuantity(article));
-  if (!states) return tests;
+  // Only simulate both inputs when each slider has its own writable variable.
+  if (!quantity?.binding || !price?.binding) {
+    return tests;
+  }
+  tests.push(checkIndependentPrice(article));
+  tests.push(checkIndependentQuantity(article));
+  if (!article.states) {
+    return tests;
+  }
 
   const quantityResult = checkDisplayedQuantity(article);
   const priceResult = checkDisplayedPrice(article);
   const separateInputs = quantityResult.passed && priceResult.passed;
-  return [
-    ...tests, quantityResult, priceResult,
-    checkTotal(article, separateInputs), checkZeroTotal(article, separateInputs),
-    checkQuantityUpdatesTotal(article), checkPriceUpdatesTotal(article),
-    checkResultPlacement(article),
-  ];
+  tests.push(quantityResult);
+  tests.push(priceResult);
+  tests.push(checkTotal(article, separateInputs));
+  tests.push(checkZeroTotal(article, separateInputs));
+  tests.push(checkQuantityUpdatesTotal(article));
+  tests.push(checkPriceUpdatesTotal(article));
+  tests.push(checkResultPlacement(article));
+  return tests;
 }
 
 /** Your article runs without errors. */
 function checkProgram(ast, article) {
-  // Use the bounded Idyll model for all 11 × 20 choices. A var initializer
-  // runs just once, so a calculation reading a slider there would be stale.
+  // Set up the calculator once. Invalid expressions can fail on any of the 220 inputs.
+  let passed = true;
+  let hint = '';
   try {
     const model = createScalarModel(ast);
     const layout = inspectArticle(ast);
@@ -46,311 +63,773 @@ function checkProgram(ast, article) {
     article.quantity = findSlider(model, layout, 'choose your quantity', 0, 10);
     article.price = findSlider(model, layout, 'set the unit price', 1, 20);
 
-    const q = article.quantity?.binding;
-    const p = article.price?.binding;
-    if (q && p && q !== p && article.controlCount === 2) {
+    const quantityName = article.quantity?.binding;
+    const priceName = article.price?.binding;
+    const bothBound = quantityName && priceName;
+    if (bothBound && quantityName !== priceName && article.controlCount === 2) {
+      // A variable initializer runs only once. A total calculated there would freeze.
+      const initialInputs = {[quantityName]: 0, [priceName]: 5};
       for (const variable of layout.declarations) {
         const reads = new Set();
-        model.evaluate(variable.properties.value, {[q]: 0, [p]: 5}, new Set(), reads);
-        if (reads.has(q) || reads.has(p)) {
-          return test('program', 'Your article runs without errors.', false,
-            'Make calculations update as the sliders move instead of calculating them only when the article opens.');
+        model.evaluate(variable.properties.value, initialInputs, new Set(), reads);
+        if (reads.has(quantityName) || reads.has(priceName)) {
+          passed = false;
+          hint = 'Make calculations update as the sliders move instead of calculating them only when the article opens.';
+          break;
         }
       }
-      sampleCalculator(article, model, layout);
+      if (passed) {
+        sampleCalculator(article, model, layout);
+      }
     }
-    return test('program', 'Your article runs without errors.', true);
   } catch {
-    return test('program', 'Your article runs without errors.', false,
-      'Check the calculator code so it runs for every quantity and price.');
+    passed = false;
+    hint = 'Check the calculator code so it runs for every quantity and price.';
   }
+
+  const result = test('program', 'Your article runs without errors.', passed, hint);
+  return result;
 }
 
 /** The quantity slider appears under “Choose Your Quantity.” */
 function checkQuantityPlacement(slider) {
-  // Check its heading and binding, then look for hidden or disabled states.
-  return sliderPlacement(slider, 'controls', 'quantity', 'Choose Your Quantity');
+  // Check the heading and binding first, then try every slider combination.
+  let passed = true;
+  let hint = 'Add a working quantity slider under “Choose Your Quantity.”';
+  if (!slider || slider.section !== 'choose your quantity') {
+    passed = false;
+  } else if (!slider.binding || slider.initial.disabled) {
+    passed = false;
+  } else {
+    for (const sample of slider.samples) {
+      if (!sample.visible || sample.disabled) {
+        passed = false;
+        hint = 'Keep the quantity slider available for every selection.';
+        break;
+      }
+    }
+  }
+
+  const result = test('controls', 'The quantity slider appears under “Choose Your Quantity.”', passed, hint);
+  return result;
 }
 
 /** The quantity slider starts at 0. */
 function checkQuantityStart(slider) {
-  // Read the value before simulating the first slider movement.
-  return test('quantity-value', 'The quantity slider starts at 0.', slider.initial.value === 0,
-    'Start the quantity slider at 0.');
+  // Read the quantity before either slider has moved.
+  const initialValue = slider.initial.value;
+  let passed = true;
+  if (initialValue !== 0) {
+    passed = false;
+  }
+  const hint = 'Start the quantity slider at 0.';
+
+  const result = test('quantity-value', 'The quantity slider starts at 0.', passed, hint);
+  return result;
 }
 
 /** The minimum quantity is 0. */
 function checkQuantityMin(slider) {
-  // Zero must stay selectable at every price.
-  return sliderSetting(slider, 'quantity', 'min', 0);
+  // Check the initial minimum and whether it changes as the reader moves either slider.
+  let passed = true;
+  let hint = 'Set the minimum quantity to 0.';
+  if (slider.initial.min !== 0) {
+    passed = false;
+  } else {
+    for (const sample of slider.samples) {
+      if (sample.min !== 0) {
+        passed = false;
+        hint = 'Keep the quantity slider’s minimum at 0 for every selection.';
+        break;
+      }
+    }
+  }
+
+  const result = test('quantity-min', 'The minimum quantity is 0.', passed, hint);
+  return result;
 }
 
 /** The maximum quantity is 10. */
 function checkQuantityMax(slider) {
-  // Check the upper bound initially and after both controls change.
-  return sliderSetting(slider, 'quantity', 'max', 10);
+  // Check the initial maximum and whether it changes as the reader moves either slider.
+  let passed = true;
+  let hint = 'Set the maximum quantity to 10.';
+  if (slider.initial.max !== 10) {
+    passed = false;
+  } else {
+    for (const sample of slider.samples) {
+      if (sample.max !== 10) {
+        passed = false;
+        hint = 'Keep the quantity slider’s maximum at 10 for every selection.';
+        break;
+      }
+    }
+  }
+
+  const result = test('quantity-max', 'The maximum quantity is 10.', passed, hint);
+  return result;
 }
 
 /** The quantity slider moves in steps of 1. */
 function checkQuantityStep(slider) {
-  // Range defaults to one item when step is omitted.
-  return sliderSetting(slider, 'quantity', 'step', 1);
+  // Check the initial step size and whether it changes as the reader moves either slider.
+  let passed = true;
+  let hint = 'Make the quantity slider move in steps of 1.';
+  // An omitted step uses the built-in increment of 1.
+  if (slider.initial.step !== undefined && slider.initial.step !== 1) {
+    passed = false;
+  } else {
+    for (const sample of slider.samples) {
+      if (sample.step !== undefined && sample.step !== 1) {
+        passed = false;
+        hint = 'Keep the quantity slider’s step size at 1 for every selection.';
+        break;
+      }
+    }
+  }
+
+  const result = test('quantity-step', 'The quantity slider moves in steps of 1.', passed, hint);
+  return result;
 }
 
 /** The price slider appears under “Set the Unit Price.” */
 function checkPricePlacement(slider) {
-  // Locate the bound price control in its own section across every selection.
-  return sliderPlacement(slider, 'price-placement', 'price', 'Set the Unit Price');
+  // Check the heading and binding first, then try every slider combination.
+  let passed = true;
+  let hint = 'Add a working price slider under “Set the Unit Price.”';
+  if (!slider || slider.section !== 'set the unit price') {
+    passed = false;
+  } else if (!slider.binding || slider.initial.disabled) {
+    passed = false;
+  } else {
+    for (const sample of slider.samples) {
+      if (!sample.visible || sample.disabled) {
+        passed = false;
+        hint = 'Keep the price slider available for every selection.';
+        break;
+      }
+    }
+  }
+
+  const result = test('price-placement', 'The price slider appears under “Set the Unit Price.”', passed, hint);
+  return result;
 }
 
 /** The price slider starts at $5. */
 function checkPriceStart(slider) {
-  // Resolve the initial value from the price slider's own variable.
-  return test('price-value', 'The price slider starts at $5.', slider.initial.value === 5,
-    'Start the price slider at $5.');
+  // Read the price before either slider has moved.
+  const initialValue = slider.initial.value;
+  let passed = true;
+  if (initialValue !== 5) {
+    passed = false;
+  }
+  const hint = 'Start the price slider at $5.';
+
+  const result = test('price-value', 'The price slider starts at $5.', passed, hint);
+  return result;
 }
 
 /** The minimum price is $1. */
 function checkPriceMin(slider) {
-  // The minimum must remain one dollar for every quantity.
-  return sliderSetting(slider, 'price', 'min', 1);
+  // Check the initial minimum and whether it changes as the reader moves either slider.
+  let passed = true;
+  let hint = 'Set the minimum price to $1.';
+  if (slider.initial.min !== 1) {
+    passed = false;
+  } else {
+    for (const sample of slider.samples) {
+      if (sample.min !== 1) {
+        passed = false;
+        hint = 'Keep the price slider’s minimum at $1 for every selection.';
+        break;
+      }
+    }
+  }
+
+  const result = test('price-min', 'The minimum price is $1.', passed, hint);
+  return result;
 }
 
 /** The maximum price is $20. */
 function checkPriceMax(slider) {
-  // Verify the price ceiling at load and throughout the sweep.
-  return sliderSetting(slider, 'price', 'max', 20);
+  // Check the initial maximum and whether it changes as the reader moves either slider.
+  let passed = true;
+  let hint = 'Set the maximum price to $20.';
+  if (slider.initial.max !== 20) {
+    passed = false;
+  } else {
+    for (const sample of slider.samples) {
+      if (sample.max !== 20) {
+        passed = false;
+        hint = 'Keep the price slider’s maximum at $20 for every selection.';
+        break;
+      }
+    }
+  }
+
+  const result = test('price-max', 'The maximum price is $20.', passed, hint);
+  return result;
 }
 
 /** The price slider moves in steps of $1. */
 function checkPriceStep(slider) {
-  // Accept the default unit increment and explicit one-dollar steps.
-  return sliderSetting(slider, 'price', 'step', 1);
+  // Check the initial step size and whether it changes as the reader moves either slider.
+  let passed = true;
+  let hint = 'Make the price slider move in steps of $1.';
+  // An omitted step uses the built-in increment of 1.
+  if (slider.initial.step !== undefined && slider.initial.step !== 1) {
+    passed = false;
+  } else {
+    for (const sample of slider.samples) {
+      if (sample.step !== undefined && sample.step !== 1) {
+        passed = false;
+        hint = 'Keep the price slider’s step size at $1 for every selection.';
+        break;
+      }
+    }
+  }
+
+  const result = test('price-step', 'The price slider moves in steps of $1.', passed, hint);
+  return result;
 }
 
 /** Changing the quantity does not change the selected price. */
-function checkIndependentPrice({controlCount, quantity, price}) {
-  // In this model moving a control writes only its bound variable.
-  return test('independent-price', 'Changing the quantity keeps the selected price.',
-    controlCount === 2 && quantity.binding !== price.binding,
+function checkIndependentPrice(article) {
+  // Moving the quantity slider writes to its variable. Check that the price has its own variable.
+  let passed = true;
+  if (article.controlCount !== 2) {
+    passed = false;
+  } else if (article.quantity.binding === article.price.binding) {
+    passed = false;
+  }
+
+  const result = test('independent-price', 'Changing the quantity keeps the selected price.', passed,
     'Give the price its own slider so changing the quantity keeps the price unchanged.');
+  return result;
 }
 
 /** Changing the price does not change the selected quantity. */
-function checkIndependentQuantity({controlCount, quantity, price}) {
-  // Reject a shared variable or extra writer that can overwrite the quantity.
-  return test('independent-quantity', 'Changing the price keeps the selected quantity.',
-    controlCount === 2 && price.binding !== quantity.binding,
+function checkIndependentQuantity(article) {
+  // A shared variable lets the price slider overwrite the selected quantity.
+  let passed = true;
+  if (article.controlCount !== 2) {
+    passed = false;
+  } else if (article.price.binding === article.quantity.binding) {
+    passed = false;
+  }
+
+  const result = test('independent-quantity', 'Changing the price keeps the selected quantity.', passed,
     'Give the quantity its own slider so changing the price keeps the quantity unchanged.');
+  return result;
 }
 
 /** The displayed quantity matches the quantity slider. */
 function checkDisplayedQuantity(article) {
-  // Every selection needs a visible number that tracks the quantity input.
-  return test('display-quantity', 'The displayed quantity matches the quantity slider.',
-    hasOutput(article, 'quantity'), 'Show the quantity selected on the quantity slider.');
+  // For each selection, find a visible quantity that also tracks the slider across selections.
+  let passed = true;
+  for (const state of article.states) {
+    let foundQuantity = false;
+    for (const displayId of state.matches.quantity) {
+      if (article.candidates.quantity.has(displayId)) {
+        foundQuantity = true;
+        break;
+      }
+    }
+    if (!foundQuantity) {
+      passed = false;
+      break;
+    }
+  }
+
+  const result = test('display-quantity', 'The displayed quantity matches the quantity slider.', passed,
+    'Show the quantity selected on the quantity slider.');
+  return result;
 }
 
 /** The displayed unit price matches the price slider. */
 function checkDisplayedPrice(article) {
-  // Require a price-dependent display with the right value in every state.
-  return test('display-price', 'The displayed unit price matches the price slider.',
-    hasOutput(article, 'price'), 'Show the price selected on the price slider.');
+  // A number that matches one price by coincidence fails at other prices.
+  let passed = true;
+  for (const state of article.states) {
+    let foundPrice = false;
+    for (const displayId of state.matches.price) {
+      if (article.candidates.price.has(displayId)) {
+        foundPrice = true;
+        break;
+      }
+    }
+    if (!foundPrice) {
+      passed = false;
+      break;
+    }
+  }
+
+  const result = test('display-price', 'The displayed unit price matches the price slider.', passed,
+    'Show the price selected on the price slider.');
+  return result;
 }
 
 /** The total cost equals the selected quantity multiplied by the unit price. */
-function checkTotal({states, candidates}, separateInputs) {
-  // For positive quantities compare against quantity × price. When both inputs
-  // are displayed, the product must occupy its own display even for 1 × price.
-  const correct = states.every(state => {
-    if (state.quantity === 0) return true;
-    if (separateInputs) return hasDistinctTotal(state, candidates);
-    return state.matches.total.some(id => candidates.total.has(id));
-  });
-  return test('reactive-results', 'The total cost equals the quantity multiplied by the unit price.',
-    correct, 'Multiply the selected quantity by the selected unit price to show the total cost.');
+function checkTotal(article, separateInputs) {
+  // Check nonempty baskets. At quantity 1 the price and total must still have separate displays.
+  let passed = true;
+  for (const state of article.states) {
+    if (state.quantity === 0) {
+      continue;
+    }
+
+    const expectedTotal = state.quantity * state.price;
+    let foundTotal = false;
+    for (const displayId of state.matches.total) {
+      if (!article.candidates.total.has(displayId)) {
+        continue;
+      }
+      const displayedTotal = state.values.get(displayId);
+      if (Math.abs(displayedTotal - expectedTotal) >= 0.011) {
+        continue;
+      }
+      if (separateInputs && !hasSeparateInputDisplays(state, article.candidates, displayId)) {
+        continue;
+      }
+      foundTotal = true;
+      break;
+    }
+    if (!foundTotal) {
+      passed = false;
+      break;
+    }
+  }
+
+  const result = test('reactive-results', 'The total cost equals the quantity multiplied by the unit price.',
+    passed, 'Multiply the selected quantity by the selected unit price to show the total cost.');
+  return result;
 }
 
 /** The total cost is $0 when the quantity is 0. */
-function checkZeroTotal({states, candidates}, separateInputs) {
-  // At every price, allow a separate zero branch that reads only the quantity.
-  const correct = states.filter(state => state.quantity === 0).every(state => {
-    if (separateInputs) return hasDistinctTotal(state, candidates);
-    return possibleTotals(state, candidates).some(([id]) => state.matches.total.includes(id));
-  });
-  return test('zero-total', 'The total cost is $0 when the quantity is 0.', correct,
+function checkZeroTotal(article, separateInputs) {
+  // Check every price with an empty basket. The article may use a separate display for zero.
+  let passed = true;
+  for (const state of article.states) {
+    if (state.quantity !== 0) {
+      continue;
+    }
+
+    let foundZero = false;
+    if (separateInputs) {
+      for (const displayId of state.matches.total) {
+        if (!article.candidates.zero.has(displayId)) {
+          continue;
+        }
+        if (hasSeparateInputDisplays(state, article.candidates, displayId)) {
+          foundZero = true;
+          break;
+        }
+      }
+    } else {
+      // If an input display is missing, still grade the total on its own.
+      for (const [displayId, amount] of possibleTotals(state, article.candidates)) {
+        if (Math.abs(amount) < 0.011 && state.matches.total.includes(displayId)) {
+          foundZero = true;
+          break;
+        }
+      }
+    }
+    if (!foundZero) {
+      passed = false;
+      break;
+    }
+  }
+
+  const result = test('zero-total', 'The total cost is $0 when the quantity is 0.', passed,
     'Show $0 for the total when the quantity is 0.');
+  return result;
 }
 
 /** Changing the quantity immediately updates the total cost. */
-function checkQuantityUpdatesTotal({states, candidates}) {
-  // Each block has 20 prices. Compare the same price one quantity earlier.
-  const updates = states.every((state, i) => state.quantity === 0 ||
-    totalChanges(states[i - PRICE_COUNT], state, candidates));
-  return test('quantity-updates-total', 'Changing the quantity immediately updates the total cost.',
-    updates, 'Update the total cost whenever the quantity changes.');
+function checkQuantityUpdatesTotal(article) {
+  // The samples group 20 prices per quantity. Go back one group to keep the same price.
+  let passed = true;
+  for (let index = 0; index < article.states.length; index++) {
+    const current = article.states[index];
+    if (current.quantity === 0) {
+      continue;
+    }
+    const previous = article.states[index - PRICE_COUNT];
+    if (!totalChanges(previous, current, article.candidates)) {
+      passed = false;
+      break;
+    }
+  }
+
+  const result = test('quantity-updates-total', 'Changing the quantity immediately updates the total cost.',
+    passed, 'Update the total cost whenever the quantity changes.');
+  return result;
 }
 
 /** Changing the unit price immediately updates the total cost. */
-function checkPriceUpdatesTotal({states, candidates}) {
-  // Adjacent prices must change the total unless the basket is empty.
-  const updates = states.every((state, i) => state.quantity === 0 || state.price === 1 ||
-    totalChanges(states[i - 1], state, candidates));
-  return test('price-updates-total', 'Changing the unit price immediately updates the total cost.',
-    updates, 'Update the total cost whenever the price changes for a nonzero quantity.');
+function checkPriceUpdatesTotal(article) {
+  // Compare adjacent prices at a fixed quantity. An empty basket always costs zero.
+  let passed = true;
+  for (let index = 0; index < article.states.length; index++) {
+    const current = article.states[index];
+    if (current.quantity === 0 || current.price === 1) {
+      continue;
+    }
+    const previous = article.states[index - 1];
+    if (!totalChanges(previous, current, article.candidates)) {
+      passed = false;
+      break;
+    }
+  }
+
+  const result = test('price-updates-total', 'Changing the unit price immediately updates the total cost.',
+    passed, 'Update the total cost whenever the price changes for a nonzero quantity.');
+  return result;
 }
 
 /** The quantity, unit price, and total cost remain visible under “Review Your Total.” */
 function checkResultPlacement(article) {
-  // Count visible numbers in the review section and check each identifiable
-  // output there. A wrong formula already gets its own feedback above.
-  const inReview = id => article.sections.get(id) === 'review your total';
-  const outputs = ['quantity', 'price', 'total'].filter(key => hasOutput(article, key));
-  const placed = article.states.every(({values, matches}) =>
-    [...values.keys()].filter(inReview).length >= 3 &&
-    outputs.every(key => matches[key].some(id => article.candidates[key].has(id) && inReview(id))));
-  return test('placement', 'The quantity, unit price, and total remain visible under “Review Your Total.”',
-    placed, 'Keep the quantity, unit price, and total visible under “Review Your Total.”');
+  // Only assign a number to a field if it tracks that field across all selections.
+  // This keeps a wrong calculation from also producing a misleading placement error.
+  const identifiableFields = [];
+  for (const field of ['quantity', 'price', 'total']) {
+    let alwaysPresent = true;
+    for (const state of article.states) {
+      let foundField = false;
+      for (const displayId of state.matches[field]) {
+        if (article.candidates[field].has(displayId)) {
+          foundField = true;
+          break;
+        }
+      }
+      if (!foundField) {
+        alwaysPresent = false;
+        break;
+      }
+    }
+    if (alwaysPresent) {
+      identifiableFields.push(field);
+    }
+  }
+
+  let passed = true;
+  for (const state of article.states) {
+    const reviewDisplays = new Set();
+    for (const displayId of state.values.keys()) {
+      if (article.sections.get(displayId) === 'review your total') {
+        reviewDisplays.add(displayId);
+      }
+    }
+    if (reviewDisplays.size < 3) {
+      passed = false;
+      break;
+    }
+
+    for (const field of identifiableFields) {
+      let foundInReview = false;
+      for (const displayId of state.matches[field]) {
+        if (reviewDisplays.has(displayId) && article.candidates[field].has(displayId)) {
+          foundInReview = true;
+          break;
+        }
+      }
+      if (!foundInReview) {
+        passed = false;
+        break;
+      }
+    }
+    if (!passed) {
+      break;
+    }
+  }
+
+  const result = test('placement', 'The quantity, unit price, and total remain visible under “Review Your Total.”',
+    passed, 'Keep the quantity, unit price, and total visible under “Review Your Total.”');
+  return result;
 }
 
 function test(id, label, passed, hint) {
-  return {id, label, passed: Boolean(passed), message: passed ? 'Requirement satisfied.' : hint};
+  let message = hint;
+  if (passed) {
+    message = 'Requirement satisfied.';
+  }
+  return {id, label, passed: Boolean(passed), message};
 }
 
-function sliderPlacement(slider, id, name, section) {
-  const placed = slider?.section === section.toLowerCase() && slider.binding && !slider.initial.disabled;
-  const available = placed && slider.samples.every(sample => sample.visible && !sample.disabled);
-  return test(id, `The ${name} slider appears under “${section}.”`, available,
-    placed ? `Keep the ${name} slider available for every selection.` : `Add a working ${name} slider under “${section}.”`);
+function hasSeparateInputDisplays(state, candidates, totalId) {
+  for (const quantityId of state.matches.quantity) {
+    if (quantityId === totalId || !candidates.quantity.has(quantityId)) {
+      continue;
+    }
+    for (const priceId of state.matches.price) {
+      if (priceId === totalId || priceId === quantityId) {
+        continue;
+      }
+      if (candidates.price.has(priceId)) {
+        return true;
+      }
+    }
+  }
+  return false;
 }
 
-function sliderSetting(slider, name, key, target) {
-  const setting = {min: 'minimum', max: 'maximum', step: 'step size'}[key];
-  const amount = name === 'price' ? `$${target}` : String(target);
-  const correct = sample => sample[key] === target || (key === 'step' && sample.step === undefined);
-  const label = key === 'step' ? `The ${name} slider moves in steps of ${amount}.` : `The ${setting} ${name} is ${amount}.`;
-  const hint = key === 'step' ? `Make the ${name} slider move in steps of ${amount}.` : `Set the ${setting} ${name} to ${amount}.`;
-  return test(`${name}-${key}`, label, correct(slider.initial) && slider.samples.every(correct),
-    correct(slider.initial) ? `Keep the ${name} slider’s ${setting} at ${amount} for every selection.` : hint);
-}
 
-const kind = node => String(node.name || '').toLowerCase().replace(/-/g, '');
 const PRICE_COUNT = 20;
+
+function kind(node) {
+  const name = String(node.name || '');
+  const normalizedName = name.toLowerCase().replace(/-/g, '');
+  return normalizedName;
+}
+
+function headingText(node) {
+  if (node.type === 'textnode') {
+    return node.value;
+  }
+
+  const parts = [];
+  for (const child of node.children || []) {
+    const text = headingText(child);
+    parts.push(text);
+  }
+  const text = parts.join(' ');
+  return text;
+}
 
 function inspectArticle(ast) {
   const sections = new Map();
   const ancestors = new Map();
   const displays = [];
   const declarations = [];
+  const unsupportedProperties = [
+    'style', 'class', 'classname', 'hidden', 'inert', 'aria-hidden', 'dangerouslysetinnerhtml',
+  ];
   let heading = '';
-  let nodes = 0;
-  const text = node => node.type === 'textnode' ? node.value : (node.children || []).map(text).join(' ');
+  let nodeCount = 0;
+
   function inspect(node, parents) {
-    if (!node || typeof node !== 'object' || ++nodes > 3000 || parents.length > 60) {
+    nodeCount++;
+    if (!node || typeof node !== 'object' || nodeCount > 3000 || parents.length > 60) {
       throw Error('Program structure exceeds the supported limit.');
     }
     for (const key of Object.keys(node.properties || {})) {
-      if (['style', 'class', 'classname', 'hidden', 'inert', 'aria-hidden', 'dangerouslysetinnerhtml'].includes(key.toLowerCase()) || /^on/i.test(key)) {
+      const property = key.toLowerCase();
+      if (unsupportedProperties.includes(property) || property.startsWith('on')) {
         throw Error('Use visible, unstyled built-in components without event handlers.');
       }
     }
-    if (/^h[12]$/.test(kind(node))) heading = text(node).trim().toLowerCase();
+
+    // Remember the most recent heading and the components surrounding each item.
+    const component = kind(node);
+    if (component === 'h1' || component === 'h2') {
+      heading = headingText(node).trim().toLowerCase();
+    }
     sections.set(node.id, heading);
     ancestors.set(node.id, parents);
-    if (node.type === 'var') declarations.push(node);
-    if (['display', 'dynamic'].includes(kind(node))) displays.push(node);
-    for (const child of node.children || []) inspect(child, [...parents, node]);
+    if (node.type === 'var') {
+      declarations.push(node);
+    }
+    if (component === 'display' || component === 'dynamic') {
+      displays.push(node);
+    }
+    for (const child of node.children || []) {
+      inspect(child, [...parents, node]);
+    }
   }
+
   inspect(ast, []);
   return {sections, ancestors, displays, declarations};
 }
 
-function findSlider(model, layout, heading, min, max) {
-  const sliders = model.controls.filter(node => kind(node) === 'range');
-  const prop = (node, key, state = {}) => model.evaluate(node.properties?.[key], state);
-  // Match the bounds first so swapping the controls produces a placement hint.
-  const node = sliders.find(s => prop(s, 'min') === min && prop(s, 'max') === max) ||
-    sliders.find(s => layout.sections.get(s.id) === heading);
-  if (!node) return null;
+function readSliderSettings(node, model, inputs) {
+  const properties = node.properties || {};
+  const min = model.evaluate(properties.min, inputs);
+  const max = model.evaluate(properties.max, inputs);
+  const step = model.evaluate(properties.step, inputs);
+  const disabled = model.evaluate(properties.disabled, inputs);
+  return {min, max, step, disabled};
+}
 
-  const value = node.properties?.value;
-  const binding = value?.type === 'variable' && model.mutable.has(value.value) ? value.value : null;
-  const settings = state => ({
-    min: prop(node, 'min', state), max: prop(node, 'max', state),
-    step: prop(node, 'step', state), disabled: prop(node, 'disabled', state),
-  });
-  return {
-    binding, section: layout.sections.get(node.id),
-    initial: {...settings({}), value: prop(node, 'value')},
-    samples: [],
-    sample(state, visibleControls) {
-      this.samples.push({...settings(state), visible: visibleControls.has(node.id)});
-    },
-  };
+function findSlider(model, layout, heading, min, max) {
+  // Match the bounds first so swapping the controls produces a placement hint.
+  let slider = null;
+  let sliderUnderHeading = null;
+  for (const control of model.controls) {
+    if (kind(control) !== 'range') {
+      continue;
+    }
+    const minimum = model.evaluate(control.properties?.min, {});
+    if (minimum === min) {
+      const maximum = model.evaluate(control.properties?.max, {});
+      if (maximum === max) {
+        slider = control;
+        break;
+      }
+    }
+    if (!sliderUnderHeading && layout.sections.get(control.id) === heading) {
+      sliderUnderHeading = control;
+    }
+  }
+  if (!slider) {
+    slider = sliderUnderHeading;
+  }
+  if (!slider) {
+    return null;
+  }
+
+  let binding = null;
+  const value = slider.properties?.value;
+  if (value?.type === 'variable' && model.mutable.has(value.value)) {
+    binding = value.value;
+  }
+  const section = layout.sections.get(slider.id);
+  const initial = readSliderSettings(slider, model, {});
+  initial.value = model.evaluate(value, {});
+  const samples = [];
+  return {node: slider, binding, section, initial, samples};
 }
 
 function isVisible(node, parents, model, inputs) {
-  return parents.every(parent => {
-    if (kind(parent) === 'conditional') return Boolean(model.evaluate(parent.properties?.if, inputs));
-    if (kind(parent) !== 'switch') return true;
+  for (const parent of parents) {
+    const component = kind(parent);
+    if (component === 'conditional') {
+      const showContent = model.evaluate(parent.properties?.if, inputs);
+      if (!showContent) {
+        return false;
+      }
+    }
+    if (component !== 'switch') {
+      continue;
+    }
+
+    // A switch shows its first matching case, or its default if no case matches.
     const value = model.evaluate(parent.properties?.value, inputs);
-    const children = parent.children || [];
-    const chosen = children.find(child => kind(child) === 'case' && model.evaluate(child.properties?.test, inputs) === value)
-      || children.find(child => kind(child) === 'default');
-    return chosen === node || parents.includes(chosen);
-  });
+    let chosen = null;
+    let defaultCase = null;
+    for (const child of parent.children || []) {
+      const childType = kind(child);
+      if (childType === 'case') {
+        const caseValue = model.evaluate(child.properties?.test, inputs);
+        if (caseValue === value) {
+          chosen = child;
+          break;
+        }
+      }
+      if (childType === 'default' && !defaultCase) {
+        defaultCase = child;
+      }
+    }
+    if (!chosen) {
+      chosen = defaultCase;
+    }
+    if (chosen !== node && !parents.includes(chosen)) {
+      return false;
+    }
+  }
+  return true;
 }
 
 function readDisplay(node, parents, model, inputs) {
   const reads = new Set();
-  const property = kind(node) === 'dynamic' && node.properties?.display
-    ? node.properties.display : node.properties?.value || node.properties?.var;
+  const properties = node.properties || {};
+  let property = properties.value || properties.var;
+  if (kind(node) === 'dynamic' && properties.display) {
+    property = properties.display;
+  }
   const raw = model.evaluate(property, inputs, new Set(), reads);
+
   // A literal 0 can depend on quantity through its enclosing conditional.
   for (const parent of parents) {
-    if (kind(parent) === 'conditional') model.evaluate(parent.properties?.if, inputs, new Set(), reads);
-    if (kind(parent) === 'switch') model.evaluate(parent.properties?.value, inputs, new Set(), reads);
+    if (kind(parent) === 'conditional') {
+      model.evaluate(parent.properties?.if, inputs, new Set(), reads);
+    }
+    if (kind(parent) === 'switch') {
+      model.evaluate(parent.properties?.value, inputs, new Set(), reads);
+    }
   }
-  const format = model.evaluate(node.properties?.format, inputs) || '0.2f';
-  const rendered = typeof raw === 'number' ? formatNumber(format)(raw) : String(raw);
+
+  const format = model.evaluate(properties.format, inputs) || '0.2f';
+  let rendered;
+  if (typeof raw === 'number') {
+    const formatValue = formatNumber(format);
+    rendered = formatValue(raw);
+  } else {
+    rendered = String(raw);
+  }
   const text = rendered.replace(/[$,]/g, '').trim();
-  return {value: text ? Number(text) : NaN, reads};
+  let value = NaN;
+  if (text !== '') {
+    value = Number(text);
+  }
+  return {value, reads};
 }
 
 function sampleCalculator(article, model, layout) {
-  const q = article.quantity.binding;
-  const p = article.price.binding;
-  const displayIds = layout.displays.map(node => node.id);
+  const quantityName = article.quantity.binding;
+  const priceName = article.price.binding;
+  const displayIds = [];
+  for (const display of layout.displays) {
+    displayIds.push(display.id);
+  }
   const candidates = {
-    quantity: new Set(displayIds), price: new Set(displayIds),
-    total: new Set(displayIds), zero: new Set(displayIds),
+    quantity: new Set(displayIds),
+    price: new Set(displayIds),
+    total: new Set(displayIds),
+    zero: new Set(displayIds),
   };
+
   const states = [];
   for (let quantity = 0; quantity <= 10; quantity++) {
     for (let price = 1; price <= PRICE_COUNT; price++) {
-      const inputs = {[q]: quantity, [p]: price};
+      const inputs = {[quantityName]: quantity, [priceName]: price};
       const {visibleControls} = model.render(inputs);
-      article.quantity.sample(inputs, visibleControls);
-      article.price.sample(inputs, visibleControls);
+      for (const slider of [article.quantity, article.price]) {
+        const sample = readSliderSettings(slider.node, model, inputs);
+        sample.visible = visibleControls.has(slider.node.id);
+        slider.samples.push(sample);
+      }
 
       const values = new Map();
       const matches = {quantity: [], price: [], total: []};
       for (const node of layout.displays) {
         const parents = layout.ancestors.get(node.id);
-        if (!isVisible(node, parents, model, inputs)) continue;
+        if (!isVisible(node, parents, model, inputs)) {
+          continue;
+        }
         const {value, reads} = readDisplay(node, parents, model, inputs);
-        if (Number.isFinite(value)) values.set(node.id, value);
+        if (Number.isFinite(value)) {
+          values.set(node.id, value);
+        }
 
         // A display can represent a field only if it tracks that field in
         // every state where it is visible. This rules out lists of constants.
-        function match(field, target, reactive, pool = candidates[field]) {
-          if (reactive && Math.abs(value - target) < 0.011) matches[field].push(node.id);
-          else pool.delete(node.id);
+        const readsQuantity = reads.has(quantityName);
+        const readsPrice = reads.has(priceName);
+        if (readsQuantity && Math.abs(value - quantity) < 0.011) {
+          matches.quantity.push(node.id);
+        } else {
+          candidates.quantity.delete(node.id);
         }
-        match('quantity', quantity, reads.has(q));
-        match('price', price, reads.has(p));
-        match('total', quantity * price, reads.has(q) && (quantity === 0 || reads.has(p)),
-          quantity === 0 ? candidates.zero : candidates.total);
+        if (readsPrice && Math.abs(value - price) < 0.011) {
+          matches.price.push(node.id);
+        } else {
+          candidates.price.delete(node.id);
+        }
+
+        // A zero total may be shown separately without reading the unit price.
+        const expectedTotal = quantity * price;
+        const correctTotal = Math.abs(value - expectedTotal) < 0.011;
+        if (quantity === 0) {
+          if (readsQuantity && correctTotal) {
+            matches.total.push(node.id);
+          } else {
+            candidates.zero.delete(node.id);
+          }
+        } else if (readsQuantity && readsPrice && correctTotal) {
+          matches.total.push(node.id);
+        } else {
+          candidates.total.delete(node.id);
+        }
       }
       states.push({quantity, price, matches, values});
     }
@@ -359,30 +838,40 @@ function sampleCalculator(article, model, layout) {
   article.candidates = candidates;
 }
 
-function hasOutput({states, candidates}, key) {
-  return states.every(state => state.matches[key].some(id => candidates[key].has(id)));
-}
-
-function hasDistinctTotal({matches, quantity}, candidates) {
-  const totals = quantity === 0 ? candidates.zero : candidates.total;
-  return matches.quantity.some(q => candidates.quantity.has(q) &&
-    matches.price.some(p => candidates.price.has(p) && p !== q &&
-      matches.total.some(id => totals.has(id) && id !== p && id !== q)));
-}
-
 // An incorrect formula can still react. Include unmatched numbers other than
 // the input displays so a wrong result alone does not imply a frozen total.
-function possibleTotals({values, matches}, candidates) {
-  return [...values].filter(([id]) =>
-    (matches.total.includes(id) && candidates.total.has(id)) ||
-    (!candidates.quantity.has(id) && !candidates.price.has(id)));
+function possibleTotals(state, candidates) {
+  const totals = [];
+  for (const [id, value] of state.values) {
+    const matchesTotal = state.matches.total.includes(id) && candidates.total.has(id);
+    const isInput = candidates.quantity.has(id) || candidates.price.has(id);
+    if (matchesTotal || !isInput) {
+      totals.push([id, value]);
+    }
+  }
+  return totals;
 }
 
 function totalChanges(before, after, candidates) {
-  return possibleTotals(before, candidates).some(([id, value]) => {
-    if (after.values.has(id)) return after.values.get(id) !== value;
-    return possibleTotals(after, candidates).some(([, next]) => next !== value);
-  });
+  const previousTotals = possibleTotals(before, candidates);
+  const nextTotals = possibleTotals(after, candidates);
+  for (const [id, value] of previousTotals) {
+    if (after.values.has(id)) {
+      const nextValue = after.values.get(id);
+      if (nextValue !== value) {
+        return true;
+      }
+      continue;
+    }
+
+    // A conditional may replace the old display with a different one.
+    for (const [, nextValue] of nextTotals) {
+      if (nextValue !== value) {
+        return true;
+      }
+    }
+  }
+  return false;
 }
 
 module.exports = {check};

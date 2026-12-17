@@ -16,114 +16,181 @@ from .runtime import observe
 def check_compiles(result):
     """Your visualization runs without errors."""
     # Read the host's compilation and initial render outcome.
-    return result.get("ok") is True
+    if result.get("ok") is True:
+        return True
+    return False
 
 
 def check_scatterplot(scene):
     """A scatterplot is displayed."""
     # Accept all three point-like mark types supported by Vega-Lite.
-    return any(mark in ("point", "circle", "square") for mark in scene["marks"])
+    for mark in scene["marks"]:
+        if mark in ("point", "circle", "square"):
+            return True
+    return False
 
 
 def check_bars(scene):
     """A bar chart is displayed."""
     # A bar panel may be empty after filtering. Every bar it does draw must be visible.
-    return "bar" in scene["marks"] and all(
-        bar["width"] > 0 and bar["height"] > 0 and bar["painted"]
-        for state in scene["states"] for bar in state["bars"]
-    )
+    if "bar" not in scene["marks"]:
+        return False
+
+    for state in scene["states"]:
+        for bar in state["bars"]:
+            if bar["width"] <= 0:
+                return False
+            if bar["height"] <= 0:
+                return False
+            if not bar["painted"]:
+                return False
+    return True
 
 
 def check_scatter_title(scene):
     """The scatterplot has a title."""
     # Count only nonblank titles rendered inside the scatterplot panel.
-    return "title" in scene["scatterTitles"]
+    if "title" in scene["scatterTitles"]:
+        return True
+    return False
 
 
 def check_bar_title(scene):
     """The bar chart has a title."""
     # An overall dashboard heading cannot supply the bar panel's title.
-    return "title" in scene["barTitles"]
+    if "title" in scene["barTitles"]:
+        return True
+    return False
 
 
 def check_scatter_axes(scene):
     """Both axes of the scatterplot have titles."""
     # Look for title text attached to both of this panel's scales.
-    return {"x", "y"}.issubset(scene["scatterTitles"])
+    titles = scene["scatterTitles"]
+    if "x" not in titles:
+        return False
+    if "y" not in titles:
+        return False
+    return True
 
 
 def check_bar_axes(scene):
     """Both axes of the bar chart have titles."""
     # Require both rendered axis titles even if the bars are horizontal.
-    return {"x", "y"}.issubset(scene["barTitles"])
+    titles = scene["barTitles"]
+    if "x" not in titles:
+        return False
+    if "y" not in titles:
+        return False
+    return True
 
 
 def check_slider_default(slider):
     """The minimum price slider starts at $120."""
     # Read the parameter's initial value before simulating slider movement.
-    return slider.get("value") == 120
+    starting_price = slider.get("value")
+    if starting_price == 120:
+        return True
+    return False
 
 
 def check_slider_min(slider):
     """The slider’s lowest price is $0."""
     # Check the range input's lower bound, including zero.
     minimum = slider["bind"].get("min")
-    return number(minimum) and minimum == 0
+    if not number(minimum):
+        return False
+    if minimum != 0:
+        return False
+    return True
 
 
 def check_slider_max(slider):
     """The slider’s highest price is $250."""
     # The maximum must reach 250 even though all recorded prices are lower.
-    return slider["bind"].get("max") == 250
+    maximum = slider["bind"].get("max")
+    if maximum == 250:
+        return True
+    return False
 
 
 def check_slider_step(slider):
     """The slider moves in $10 increments."""
     # Read the increment of the bound range control.
-    return slider["bind"].get("step") == 10
+    increment = slider["bind"].get("step")
+    if increment == 10:
+        return True
+    return False
 
 
 def check_month(states):
     """The scatterplot shows the correct month for each item."""
     # Compare the plotted x value to the month in the item's ISO date (January is 1).
-    return all(point.get("x") == _month(point) and number(point.get("x"))
-               for state in states for point in state["points"])
+    for state in states:
+        for point in state["points"]:
+            plotted_month = point.get("x")
+            if not number(plotted_month):
+                return False
+            expected_month = _month(point)
+            if plotted_month != expected_month:
+                return False
+    return True
 
 
 def check_price(states):
     """The scatterplot shows the correct price for each item."""
     # Check each y value against the same record's sales field at every price.
-    return all(point.get("y") == point.get("sales")
-               for state in states for point in state["points"])
+    for state in states:
+        for point in state["points"]:
+            plotted_price = point.get("y")
+            original_price = point.get("sales")
+            if plotted_price != original_price:
+                return False
+    return True
 
 
 def check_category_colors(states):
     """Different product categories are shown in different colors."""
     # Each category gets one consistent color, distinct from every other visible category.
     for state in states:
-        colors = {}
+        colors_by_category = {}
         for point in state["points"]:
+            category = point.get("category")
             color = point.get("color")
-            if colors.setdefault(point.get("category"), color) != color:
-                return False
-        if len(set(colors.values())) != len(colors):
-            return False
+            if category in colors_by_category:
+                if colors_by_category[category] != color:
+                    return False
+            else:
+                if color in colors_by_category.values():
+                    return False
+                colors_by_category[category] = color
     return True
 
 
 def check_point_filter(states):
     """The scatterplot only shows items priced at or above the selected minimum."""
     # Compare the full multiset of unbrushed records, including exact price matches.
-    return all(_records(state["points"]) == _records(_selected_rows(state))
-               for state in states if state["range"] is None)
+    for state in states:
+        if state["range"] is not None:
+            continue
+        eligible_items = _selected_rows(state)
+        expected_points = _records(eligible_items)
+        shown_points = _records(state["points"])
+        if shown_points != expected_points:
+            return False
+    return True
 
 
 def check_bar_filter(states):
     """The bar chart only includes items priced at or above the selected minimum."""
     # Isolate the slider by comparing category sums before any months are selected.
-    for state in _slider_only(states).values():
-        expected = _expected_bars(state)
-        if expected and _bars(state) != expected:
+    states_by_price = _slider_only(states)
+    for state in states_by_price.values():
+        expected_totals = _expected_bars(state)
+        if not expected_totals:
+            continue
+        shown_totals = _bars(state)
+        if shown_totals != expected_totals:
             return False
     return True
 
@@ -131,32 +198,67 @@ def check_bar_filter(states):
 def check_brush_target(scene):
     """Dragging across the scatterplot selects a range of months."""
     # Inspect the compiled interval fields scoped to the scatterplot, not the parameter name.
-    fields = scene.get("fields") or []
-    if len(fields) != 1 or not scene.get("xField"):
+    fields = scene.get("fields")
+    if not fields:
         return False
-    field = fields[0]
-    return field.get("field") == scene["xField"] and field.get("channel") == "x" and field.get("type") == "R"
+    if len(fields) != 1:
+        return False
+
+    month_field = scene.get("xField")
+    if not month_field:
+        return False
+    selected_field = fields[0]
+    if selected_field.get("field") != month_field:
+        return False
+    if selected_field.get("channel") != "x":
+        return False
+
+    # Vega uses "R" for a continuous range.
+    if selected_field.get("type") != "R":
+        return False
+    return True
 
 
 def check_context(states):
     """Selecting months keeps the points outside the selected range visible but faded."""
     # Compare each selection with the same slider setting, then compare the two opacity groups.
-    baseline = _slider_only(states)
+    states_by_price = _slider_only(states)
     for state in states:
-        bounds = state["range"]
-        if bounds and _records(state["points"]) != _records(baseline[state["threshold"]]["points"]):
-            return False
-        inside, outside = [], []
-        for point in state["points"]:
-            if not (point["positioned"] and point["painted"] and point["size"] > 0 and point["alpha"] > 0):
+        selected_months = state["range"]
+        if selected_months:
+            before_selection = states_by_price[state["threshold"]]
+            original_points = _records(before_selection["points"])
+            current_points = _records(state["points"])
+            if current_points != original_points:
                 return False
-            x = point.get("x")
-            if not bounds or number(x) and bounds[0] <= x <= bounds[1]:
-                inside.append(point["alpha"])
+
+        selected_opacities = []
+        other_opacities = []
+        for point in state["points"]:
+            if not point["positioned"]:
+                return False
+            if not point["painted"]:
+                return False
+            if point["size"] <= 0:
+                return False
+            opacity = point["alpha"]
+            if opacity <= 0:
+                return False
+
+            if not selected_months:
+                continue
+            month = point.get("x")
+            first_month, last_month = selected_months
+            if number(month) and first_month <= month <= last_month:
+                selected_opacities.append(opacity)
             else:
-                outside.append(point["alpha"])
-        if inside and outside and min(inside) <= max(outside):
-            return False
+                other_opacities.append(opacity)
+
+        if selected_opacities and other_opacities:
+            faintest_selected = min(selected_opacities)
+            brightest_other = max(other_opacities)
+            if faintest_selected <= brightest_other:
+                return False
     return True
 
 
@@ -164,65 +266,127 @@ def check_totals(states):
     """The bar chart shows the correct total for each category within the selected months."""
     # Recompute totals after both filters. Empty selections have a separate criterion.
     for state in states:
-        if state["range"]:
-            expected = _expected_bars(state)
-            if expected and _bars(state) != expected:
-                return False
+        if not state["range"]:
+            continue
+        expected_totals = _expected_bars(state)
+        if not expected_totals:
+            continue
+        shown_totals = _bars(state)
+        if shown_totals != expected_totals:
+            return False
     return True
 
 
 def check_tooltip(states):
     """Hovering over each bar shows the correct total."""
     # Accept formatted numbers if one tooltip value matches the bar's encoded amount.
-    return all(number(bar.get("total")) and any(abs(value - bar["total"]) < 1e-6 for value in bar["tooltip"])
-               for state in states for bar in state["bars"])
+    for state in states:
+        for bar in state["bars"]:
+            bar_total = bar.get("total")
+            if not number(bar_total):
+                return False
+
+            found_total = False
+            for value in bar["tooltip"]:
+                difference = abs(value - bar_total)
+                if difference < 1e-6:
+                    found_total = True
+                    break
+            if not found_total:
+                return False
+    return True
 
 
 def check_initial_totals(states):
     """Before any months are selected, the bar chart shows totals for all months."""
     # Compare the opening chart with its unbrushed counterpart at the same slider value.
-    opening = next(state for state in states if state["phase"] == "initial")
-    unbrushed = _slider_only(states).get(opening["threshold"])
-    return unbrushed is None or _bars(opening) == _bars(unbrushed)
+    states_by_price = _slider_only(states)
+    for state in states:
+        if state["phase"] != "initial":
+            continue
+        starting_price = state["threshold"]
+        if starting_price not in states_by_price:
+            # The slider-default check handles prices outside the simulated steps.
+            return True
+        starting_bars = _bars(state)
+        all_months = _bars(states_by_price[starting_price])
+        if starting_bars != all_months:
+            return False
+        return True
+    return False
 
 
 def check_clear(scene):
     """Double-clicking the scatterplot clears the month selection."""
     # Vega-Lite defaults to double-click when clear is omitted. Explicit false disables it.
-    return scene.get("clear", "dblclick") == "dblclick"
+    clear_action = scene.get("clear", "dblclick")
+    if clear_action == "dblclick":
+        return True
+    return False
 
 
 def check_cleared_totals(states):
     """Clearing the selection restores totals for all months that meet the minimum price."""
     # An unchanged slider error is already reported by bar-filter. Detect stale selection totals.
-    cleared = next(state for state in states if state["phase"] == "cleared")
-    baseline = _slider_only(states)[cleared["threshold"]]
-    return _bars(cleared) == _expected_bars(cleared) or _bars(cleared) == _bars(baseline)
+    states_by_price = _slider_only(states)
+    for state in states:
+        if state["phase"] != "cleared":
+            continue
+        restored_bars = _bars(state)
+        expected_totals = _expected_bars(state)
+        if restored_bars == expected_totals:
+            return True
+
+        before_selection = states_by_price[state["threshold"]]
+        original_bars = _bars(before_selection)
+        if restored_bars == original_bars:
+            return True
+        return False
+    return False
 
 
 def check_update_points(states):
     """Changing the minimum price updates the scatterplot."""
     # At least two slider values must produce different groups of points.
-    points = [_records(state["points"]) for state in _slider_only(states).values()]
-    return any(group != points[0] for group in points[1:])
+    states_by_price = _slider_only(states)
+    first_points = None
+    for state in states_by_price.values():
+        shown_points = _records(state["points"])
+        if first_points is None:
+            first_points = shown_points
+        elif shown_points != first_points:
+            return True
+    return False
 
 
 def check_update_bars(states):
     """Changing the minimum price updates the bar chart."""
     # Compare the categories and amounts across the unbrushed price sweep.
-    bars = [_bars(state) for state in _slider_only(states).values()]
-    return any(group != bars[0] for group in bars[1:])
+    states_by_price = _slider_only(states)
+    first_bars = None
+    for state in states_by_price.values():
+        shown_bars = _bars(state)
+        if first_bars is None:
+            first_bars = shown_bars
+        elif shown_bars != first_bars:
+            return True
+    return False
 
 
 def check_persistence(states):
     """Changing the minimum price keeps the selected months unchanged."""
     # Inspect the live selection store even when the price removes every record.
     for state in states:
-        store, bounds = state["store"], state["range"]
-        if bounds is None:
+        store = state["store"]
+        selected_months = state["range"]
+        if selected_months is None:
             if store:
                 return False
-        elif len(store) != 1 or store[0]["values"][0] != bounds:
+            continue
+        if len(store) != 1:
+            return False
+        saved_months = store[0]["values"][0]
+        if saved_months != selected_months:
             return False
     return True
 
@@ -230,125 +394,248 @@ def check_persistence(states):
 def check_empty_bars(states):
     """When no items match the selected filters, no bars are displayed."""
     # Both an excessive price and an interval between months can leave no matching items.
-    return all(not state["bars"] for state in states if not _selected_rows(state))
+    for state in states:
+        matching_items = _selected_rows(state)
+        if not matching_items and state["bars"]:
+            return False
+    return True
 
 
 def _month(row):
     # Some aggregates discard the source date. Such a point cannot establish its month.
-    digits = str(row.get("month"))[5:7]
-    return int(digits) if digits.isdecimal() else None
+    date = str(row.get("month"))
+    digits = date[5:7]
+    if not digits.isdecimal():
+        return None
+    month = int(digits)
+    return month
 
 
 def _slider_only(states):
-    return {state["threshold"]: state for state in states
-            if state["phase"] == "slider" and state["range"] is None}
+    states_by_price = {}
+    for state in states:
+        if state["phase"] != "slider":
+            continue
+        if state["range"] is not None:
+            continue
+        price = state["threshold"]
+        states_by_price[price] = state
+    return states_by_price
 
 
 def _selected_rows(state):
-    bounds = state["range"]
-    if state["threshold"] is None:
-        return []
-    return [row for row in SALES_DATA if row["sales"] >= state["threshold"]
-            and (not bounds or bounds[0] <= _month(row) <= bounds[1])]
+    minimum_price = state["threshold"]
+    selected_months = state["range"]
+    matching_items = []
+    if minimum_price is None:
+        return matching_items
+
+    for row in SALES_DATA:
+        if row["sales"] < minimum_price:
+            continue
+        if selected_months:
+            first_month, last_month = selected_months
+            month = _month(row)
+            if month < first_month or month > last_month:
+                continue
+        matching_items.append(row)
+    return matching_items
 
 
 def _records(points):
-    return Counter((p.get("month"), p.get("sales"), p.get("category")) for p in points)
+    # Keep counts so two copies of one item cannot stand in for two different items.
+    counts = Counter()
+    for point in points:
+        record = (point.get("month"), point.get("sales"), point.get("category"))
+        counts[record] += 1
+    return counts
 
 
 def _bars(state):
-    return Counter((bar.get("category"), bar.get("total")) for bar in state["bars"])
+    counts = Counter()
+    for bar in state["bars"]:
+        category = bar.get("category")
+        total = bar.get("total")
+        counts[(category, total)] += 1
+    return counts
 
 
 def _expected_bars(state):
-    totals = Counter()
-    for row in _selected_rows(state):
-        totals[row["category"]] += row["sales"]
-    return Counter(totals.items())
+    totals = {}
+    matching_items = _selected_rows(state)
+    for item in matching_items:
+        category = item["category"]
+        if category not in totals:
+            totals[category] = 0
+        totals[category] += item["sales"]
 
+    # The finished chart should show one bar per category with qualifying sales.
+    expected = Counter()
+    for category, total in totals.items():
+        expected[(category, total)] = 1
+    return expected
 
 def _evaluate(result, scene):
+    tests = []
     if "dataError" in scene:
-        return [make_test("supplied-data", "Supplied sales dataset", False, scene["dataError"])]
+        tests.append(make_test("supplied-data", "Supplied sales dataset", False, scene["dataError"]))
+        return tests
     if "runtimeError" in scene:
-        return [make_test("runtime", "Interactive chart execution", False, scene["runtimeError"])]
-
-    tests = [
-        make_test("compiles", "Your visualization runs without errors.", check_compiles(result), "Fix the Vega-Lite compilation error."),
-        make_test("scatterplot", "A scatterplot is displayed.", check_scatterplot(scene), "Show a scatterplot of prices by month."),
-        make_test("bars", "A bar chart is displayed.", check_bars(scene),
-                  "Make every bar visible." if "bar" in scene["marks"] else "Show a bar chart of total sales by category."),
-    ]
-    if not check_scatterplot(scene) or "bar" not in scene["marks"]:
+        tests.append(make_test("runtime", "Interactive chart execution", False, scene["runtimeError"]))
         return tests
-    if len(scene["marks"]) != 2 or scene["sharedPanel"]:
-        message = "Display the two charts separately." if scene.get("sharedPanel") else "Show just one scatterplot and one bar chart."
-        return tests + [make_test("views", "Two charts", False, message)]
 
-    tests.extend([
-        make_test("scatter-title", "The scatterplot has a title.", check_scatter_title(scene), "Give the scatterplot a title."),
-        make_test("bar-title", "The bar chart has a title.", check_bar_title(scene), "Give the bar chart a title."),
-        make_test("scatter-axes", "Both axes of the scatterplot have titles.", check_scatter_axes(scene), "Give both axes of the scatterplot titles."),
-        make_test("bar-axes", "Both axes of the bar chart have titles.", check_bar_axes(scene), "Give both axes of the bar chart titles."),
-    ])
+    # Identify both panels before looking at their axes or controls.
+    compiles_passed = check_compiles(result)
+    tests.append(make_test("compiles", "Your visualization runs without errors.", compiles_passed,
+                           "Fix the Vega-Lite compilation error."))
+
+    scatterplot_passed = check_scatterplot(scene)
+    tests.append(make_test("scatterplot", "A scatterplot is displayed.", scatterplot_passed,
+                           "Show a scatterplot of prices by month."))
+
+    if "bar" in scene["marks"]:
+        bar_hint = "Make every bar visible."
+    else:
+        bar_hint = "Show a bar chart of total sales by category."
+    bars_passed = check_bars(scene)
+    tests.append(make_test("bars", "A bar chart is displayed.", bars_passed, bar_hint))
+
+    if not scatterplot_passed:
+        return tests
+    if "bar" not in scene["marks"]:
+        return tests
+    if scene.get("sharedPanel"):
+        tests.append(make_test("views", "Two charts", False, "Display the two charts separately."))
+        return tests
+    if len(scene["marks"]) != 2:
+        tests.append(make_test("views", "Two charts", False, "Show just one scatterplot and one bar chart."))
+        return tests
+
+    scatter_title_passed = check_scatter_title(scene)
+    tests.append(make_test("scatter-title", "The scatterplot has a title.", scatter_title_passed,
+                           "Give the scatterplot a title."))
+
+    bar_title_passed = check_bar_title(scene)
+    tests.append(make_test("bar-title", "The bar chart has a title.", bar_title_passed,
+                           "Give the bar chart a title."))
+
+    scatter_axes_passed = check_scatter_axes(scene)
+    tests.append(make_test("scatter-axes", "Both axes of the scatterplot have titles.", scatter_axes_passed,
+                           "Give both axes of the scatterplot titles."))
+
+    bar_axes_passed = check_bar_axes(scene)
+    tests.append(make_test("bar-axes", "Both axes of the bar chart have titles.", bar_axes_passed,
+                           "Give both axes of the bar chart titles."))
+
+    # Each interaction depends on a single slider and a month selection.
     if len(scene["sliders"]) != 1:
-        return tests + [make_test("slider", "Minimum price slider", False, "Include one slider for the minimum price.")]
-    slider = scene["sliders"][0]
-    tests.extend([
-        make_test("slider-default", "The minimum price slider starts at $120.", check_slider_default(slider), "Start the slider at $120."),
-        make_test("slider-min", "The slider’s lowest price is $0.", check_slider_min(slider), "Set the lowest price to $0."),
-        make_test("slider-max", "The slider’s highest price is $250.", check_slider_max(slider), "Set the highest price to $250."),
-        make_test("slider-step", "The slider moves in $10 increments.", check_slider_step(slider), "Move the slider in $10 increments."),
-        make_test("brush-target", "Dragging across the scatterplot selects a range of months.", check_brush_target(scene),
-                  "Let readers drag across the scatterplot to select months only."),
-    ])
-    if not check_brush_target(scene):
+        tests.append(make_test("slider", "Minimum price slider", False, "Include one slider for the minimum price."))
         return tests
 
+    slider = scene["sliders"][0]
+    slider_default_passed = check_slider_default(slider)
+    tests.append(make_test("slider-default", "The minimum price slider starts at $120.", slider_default_passed,
+                           "Start the slider at $120."))
+
+    slider_min_passed = check_slider_min(slider)
+    tests.append(make_test("slider-min", "The slider’s lowest price is $0.", slider_min_passed,
+                           "Set the lowest price to $0."))
+
+    slider_max_passed = check_slider_max(slider)
+    tests.append(make_test("slider-max", "The slider’s highest price is $250.", slider_max_passed,
+                           "Set the highest price to $250."))
+
+    slider_step_passed = check_slider_step(slider)
+    tests.append(make_test("slider-step", "The slider moves in $10 increments.", slider_step_passed,
+                           "Move the slider in $10 increments."))
+
+    brush_target_passed = check_brush_target(scene)
+    tests.append(make_test("brush-target", "Dragging across the scatterplot selects a range of months.", brush_target_passed,
+                           "Let readers drag across the scatterplot to select months only."))
+
+    if not brush_target_passed:
+        return tests
+
+    # Compare snapshots from the starting view, slider adjustments and month selections.
     states = scene["states"]
-    tests.append(make_test("clear", "Double-clicking the scatterplot clears the month selection.", check_clear(scene),
+    clear_passed = check_clear(scene)
+    tests.append(make_test("clear", "Double-clicking the scatterplot clears the month selection.", clear_passed,
                            "Clear the month selection when the reader double-clicks the scatterplot."))
-    tests.extend([
-        make_test("month", "The scatterplot shows the correct month for each item.", check_month(states),
-                  "Use the month number for each item."),
-        make_test("price", "The scatterplot shows the correct price for each item.", check_price(states),
-                  "Show each item’s price from the sales data."),
-        make_test("category-colors", "Different categories have different colors.", check_category_colors(states),
-                  "Use a different color for each category."),
-        make_test("point-filter", "The scatterplot shows items at or above the minimum price.", check_point_filter(states),
-                  "Show all items priced at or above the minimum and hide those below it."),
-        make_test("bar-filter", "The bars include only items at or above the minimum price.", check_bar_filter(states),
-                  "Add up only items priced at or above the minimum."),
-        make_test("context", "Points outside the selected months stay visible but faded.", check_context(states),
-                  "Fade the points outside the selected months while keeping them visible."),
-        make_test("totals", "Each bar shows the category total for the selected months.", check_totals(states),
-                  "Add up sales for each category within the selected months."),
-        make_test("tooltip", "Hovering over each bar shows the correct total.", check_tooltip(states),
-                  "Show the current total when the reader points to a bar."),
-        make_test("initial-totals", "The bars initially show totals for all months.", check_initial_totals(states),
-                  "Include all months before the reader selects a range."),
-        make_test("cleared-totals", "Clearing the selection restores totals for all months.", check_cleared_totals(states),
-                  "After clearing, include all months that meet the minimum price."),
-        make_test("update-points", "Changing the minimum price updates the scatterplot.", check_update_points(states),
-                  "Update the scatterplot when the reader changes the minimum price."),
-        make_test("update-bars", "Changing the minimum price updates the bars.", check_update_bars(states),
-                  "Update the bars when the reader changes the minimum price."),
-        make_test("persistence", "Changing the minimum price keeps the selected months.", check_persistence(states),
-                  "Keep the selected months when the minimum price changes."),
-        make_test("empty-bars", "No bars appear when no items match.", check_empty_bars(states),
-                  "Remove the bars when no items match."),
-    ])
+
+    month_passed = check_month(states)
+    tests.append(make_test("month", "The scatterplot shows the correct month for each item.", month_passed,
+                           "Use the month number for each item."))
+
+    price_passed = check_price(states)
+    tests.append(make_test("price", "The scatterplot shows the correct price for each item.", price_passed,
+                           "Show each item’s price from the sales data."))
+
+    category_colors_passed = check_category_colors(states)
+    tests.append(make_test("category-colors", "Different categories have different colors.", category_colors_passed,
+                           "Use a different color for each category."))
+
+    point_filter_passed = check_point_filter(states)
+    tests.append(make_test("point-filter", "The scatterplot shows items at or above the minimum price.", point_filter_passed,
+                           "Show all items priced at or above the minimum and hide those below it."))
+
+    bar_filter_passed = check_bar_filter(states)
+    tests.append(make_test("bar-filter", "The bars include only items at or above the minimum price.", bar_filter_passed,
+                           "Add up only items priced at or above the minimum."))
+
+    context_passed = check_context(states)
+    tests.append(make_test("context", "Points outside the selected months stay visible but faded.", context_passed,
+                           "Fade the points outside the selected months while keeping them visible."))
+
+    totals_passed = check_totals(states)
+    tests.append(make_test("totals", "Each bar shows the category total for the selected months.", totals_passed,
+                           "Add up sales for each category within the selected months."))
+
+    tooltip_passed = check_tooltip(states)
+    tests.append(make_test("tooltip", "Hovering over each bar shows the correct total.", tooltip_passed,
+                           "Show the current total when the reader points to a bar."))
+
+    initial_totals_passed = check_initial_totals(states)
+    tests.append(make_test("initial-totals", "The bars initially show totals for all months.", initial_totals_passed,
+                           "Include all months before the reader selects a range."))
+
+    cleared_totals_passed = check_cleared_totals(states)
+    tests.append(make_test("cleared-totals", "Clearing the selection restores totals for all months.", cleared_totals_passed,
+                           "After clearing, include all months that meet the minimum price."))
+
+    update_points_passed = check_update_points(states)
+    tests.append(make_test("update-points", "Changing the minimum price updates the scatterplot.", update_points_passed,
+                           "Update the scatterplot when the reader changes the minimum price."))
+
+    update_bars_passed = check_update_bars(states)
+    tests.append(make_test("update-bars", "Changing the minimum price updates the bars.", update_bars_passed,
+                           "Update the bars when the reader changes the minimum price."))
+
+    persistence_passed = check_persistence(states)
+    tests.append(make_test("persistence", "Changing the minimum price keeps the selected months.", persistence_passed,
+                           "Keep the selected months when the minimum price changes."))
+
+    empty_bars_passed = check_empty_bars(states)
+    tests.append(make_test("empty-bars", "No bars appear when no items match.", empty_bars_passed,
+                           "Remove the bars when no items match."))
+
     return tests
 
 
 def check(result, task_id, *, source=None, platform=None):
     if not check_compiles(result):
-        return summarize(task_id, [make_test("compiles", "Chart compiles and executes", False, "Fix the Vega-Lite compilation error.")])
-    try:
-        spec = json.loads(source if source is not None else result.get("source", ""))
-        scene = observe(spec, platform, "hard")
-        summary = summarize(task_id, _evaluate(result, scene))
-        summary["runtime_cases"] = len(scene.get("states", []))
+        failure = make_test("compiles", "Chart compiles and executes", False, "Fix the Vega-Lite compilation error.")
+        summary = summarize(task_id, [failure])
         return summary
+
+    try:
+        if source is None:
+            source = result.get("source", "")
+        specification = json.loads(source)
+        scene = observe(specification, platform, "hard")
+        tests = _evaluate(result, scene)
+        summary = summarize(task_id, tests)
+        summary["runtime_cases"] = len(scene.get("states", []))
     except (ValueError, TypeError, KeyError, IndexError, AttributeError, OSError, subprocess.TimeoutExpired) as error:
-        return summarize(task_id, [make_test("runtime", "Interactive chart evaluation", False, str(error))])
+        failure = make_test("runtime", "Interactive chart evaluation", False, str(error))
+        summary = summarize(task_id, [failure])
+    return summary
