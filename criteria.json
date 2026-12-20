@@ -452,102 +452,102 @@
         {
           "id": "program",
           "label": "Your article runs without errors.",
-          "function": "checkProgram"
+          "function": "check_program"
         },
         {
           "id": "controls",
           "label": "The quantity slider appears under “Choose Your Quantity.”",
-          "function": "checkQuantityPlacement"
+          "function": "check_quantity_placement"
         },
         {
           "id": "quantity-value",
           "label": "The quantity slider starts at 0.",
-          "function": "checkQuantityStart"
+          "function": "check_quantity_start"
         },
         {
           "id": "quantity-min",
           "label": "The minimum quantity is 0.",
-          "function": "checkQuantityMin"
+          "function": "check_quantity_min"
         },
         {
           "id": "quantity-max",
           "label": "The maximum quantity is 10.",
-          "function": "checkQuantityMax"
+          "function": "check_quantity_max"
         },
         {
           "id": "quantity-step",
           "label": "The quantity slider moves in steps of 1.",
-          "function": "checkQuantityStep"
+          "function": "check_quantity_step"
         },
         {
           "id": "price-placement",
           "label": "The price slider appears under “Set the Unit Price.”",
-          "function": "checkPricePlacement"
+          "function": "check_price_placement"
         },
         {
           "id": "price-value",
           "label": "The price slider starts at $5.",
-          "function": "checkPriceStart"
+          "function": "check_price_start"
         },
         {
           "id": "price-min",
           "label": "The minimum price is $1.",
-          "function": "checkPriceMin"
+          "function": "check_price_min"
         },
         {
           "id": "price-max",
           "label": "The maximum price is $20.",
-          "function": "checkPriceMax"
+          "function": "check_price_max"
         },
         {
           "id": "price-step",
           "label": "The price slider moves in steps of $1.",
-          "function": "checkPriceStep"
+          "function": "check_price_step"
         },
         {
           "id": "independent-price",
           "label": "Changing the quantity does not change the selected price.",
-          "function": "checkIndependentPrice"
+          "function": "check_independent_price"
         },
         {
           "id": "independent-quantity",
           "label": "Changing the price does not change the selected quantity.",
-          "function": "checkIndependentQuantity"
+          "function": "check_independent_quantity"
         },
         {
           "id": "display-quantity",
           "label": "The displayed quantity matches the quantity slider.",
-          "function": "checkDisplayedQuantity"
+          "function": "check_displayed_quantity"
         },
         {
           "id": "display-price",
           "label": "The displayed unit price matches the price slider.",
-          "function": "checkDisplayedPrice"
+          "function": "check_displayed_price"
         },
         {
           "id": "reactive-results",
           "label": "The total cost equals the selected quantity multiplied by the unit price.",
-          "function": "checkTotal"
+          "function": "check_total"
         },
         {
           "id": "zero-total",
           "label": "The total cost is $0 when the quantity is 0.",
-          "function": "checkZeroTotal"
+          "function": "check_zero_total"
         },
         {
           "id": "quantity-updates-total",
           "label": "Changing the quantity immediately updates the total cost.",
-          "function": "checkQuantityUpdatesTotal"
+          "function": "check_quantity_updates_total"
         },
         {
           "id": "price-updates-total",
           "label": "Changing the unit price immediately updates the total cost.",
-          "function": "checkPriceUpdatesTotal"
+          "function": "check_price_updates_total"
         },
         {
           "id": "placement",
           "label": "The quantity, unit price, and total cost remain visible under “Review Your Total.”",
-          "function": "checkResultPlacement"
+          "function": "check_result_placement"
         }
       ]
     },
@@ -559,207 +559,207 @@
         {
           "id": "program",
           "label": "Your article runs without errors.",
-          "function": "checkProgram"
+          "function": "check_program"
         },
         {
           "id": "layout",
           "label": "The article includes the three sections in the correct order — Overview, Focus, and Threshold.",
-          "function": "checkLayout"
+          "function": "check_layout"
         },
         {
           "id": "pinned-chart",
           "label": "The line chart stays visible on the right as readers scroll.",
-          "function": "checkPinnedChart"
+          "function": "check_pinned_chart"
         },
         {
           "id": "controls",
           "label": "Both controls stay visible as readers scroll.",
-          "function": "checkControls"
+          "function": "check_controls"
         },
         {
           "id": "monthly-sales",
           "label": "The chart shows sales over time.",
-          "function": "checkMonthlySales"
+          "function": "check_monthly_sales"
         },
         {
           "id": "colors",
           "label": "Different product categories are shown in different colors.",
-          "function": "checkCategoryColors"
+          "function": "check_category_colors"
         },
         {
           "id": "stage-name",
           "label": "The current section’s name is displayed correctly.",
-          "function": "checkStageName"
+          "function": "check_stage_name"
         },
         {
           "id": "categories",
           "label": "Readers can choose between Books, Games, and Music.",
-          "function": "checkCategoryOptions"
+          "function": "check_category_options"
         },
         {
           "id": "default-category",
           "label": "Books is selected when the article first opens.",
-          "function": "checkDefaultCategory"
+          "function": "check_default_category"
         },
         {
           "id": "keep-target",
           "label": "Changing the category does not reset the sales target.",
-          "function": "checkKeepTarget"
+          "function": "check_keep_target"
         },
         {
           "id": "default-target",
           "label": "The slider starts at $150.",
-          "function": "checkDefaultTarget"
+          "function": "check_default_target"
         },
         {
           "id": "min-target",
           "label": "The minimum sales target is $0.",
-          "function": "checkMinimumTarget"
+          "function": "check_minimum_target"
         },
         {
           "id": "max-target",
           "label": "The maximum sales target is $500.",
-          "function": "checkMaximumTarget"
+          "function": "check_maximum_target"
         },
         {
           "id": "target-step",
           "label": "The slider moves in $10 increments.",
-          "function": "checkTargetStep"
+          "function": "check_target_step"
         },
         {
           "id": "keep-category",
           "label": "Changing the sales target does not reset the selected category.",
-          "function": "checkKeepCategory"
+          "function": "check_keep_category"
         },
         {
           "id": "overview-categories",
           "label": "The chart shows all three product categories.",
-          "function": "checkOverviewCategories"
+          "function": "check_overview_categories"
         },
         {
           "id": "overview-months",
           "label": "The chart shows all six months of sales for each category.",
-          "function": "checkOverviewMonths"
+          "function": "check_overview_months"
         },
         {
           "id": "overview-highlights",
           "label": "No months are highlighted.",
-          "function": "checkOverviewHighlights"
+          "function": "check_overview_highlights"
         },
         {
           "id": "focus-category",
           "label": "The chart shows only the selected category.",
-          "function": "checkFocusCategory"
+          "function": "check_focus_category"
         },
         {
           "id": "focus-months",
           "label": "All six months of sales remain visible.",
-          "function": "checkFocusMonths"
+          "function": "check_focus_months"
         },
         {
           "id": "focus-highlights",
           "label": "No months are highlighted.",
-          "function": "checkFocusHighlights"
+          "function": "check_focus_highlights"
         },
         {
           "id": "threshold-category",
           "label": "The chart shows only the selected category.",
-          "function": "checkThresholdCategory"
+          "function": "check_threshold_category"
         },
         {
           "id": "threshold-months",
           "label": "All six months of sales remain visible.",
-          "function": "checkThresholdMonths"
+          "function": "check_threshold_months"
         },
         {
           "id": "above-target",
           "label": "Every month with sales above the target is highlighted.",
-          "function": "checkAboveTarget"
+          "function": "check_above_target"
         },
         {
           "id": "chart-stages",
           "label": "Months with sales equal to the target are not highlighted.",
-          "function": "checkEqualTarget"
+          "function": "check_equal_target"
         },
         {
           "id": "below-target",
           "label": "Months with sales below the target are not highlighted.",
-          "function": "checkBelowTarget"
+          "function": "check_below_target"
         },
         {
           "id": "highlight-count",
           "label": "The displayed number of highlighted months is correct.",
-          "function": "checkHighlightCount"
+          "function": "check_highlight_count"
         },
         {
           "id": "highlight-summary",
           "label": "The displayed combined sales of highlighted months are correct.",
-          "function": "checkHighlightTotal"
+          "function": "check_highlight_total"
         },
         {
           "id": "zero-count",
           "label": "When no months exceed the target, the displayed count is zero.",
-          "function": "checkZeroCount"
+          "function": "check_zero_count"
         },
         {
           "id": "zero-total",
           "label": "When no months exceed the target, the displayed total is $0.",
-          "function": "checkZeroTotal"
+          "function": "check_zero_total"
         },
         {
           "id": "empty-message",
           "label": "When no months exceed the target, “No sales exceed the threshold.” appears exactly once.",
-          "function": "checkEmptyMessage"
+          "function": "check_empty_message"
         },
         {
           "id": "hide-message",
           "label": "The message disappears when at least one month exceeds the target.",
-          "function": "checkHideMessage"
+          "function": "check_hide_message"
         },
         {
           "id": "threshold-count",
           "label": "The highlighted count appears only in Threshold.",
-          "function": "checkThresholdCount"
+          "function": "check_threshold_count"
         },
         {
           "id": "threshold-total",
           "label": "The combined sales total appears only in Threshold.",
-          "function": "checkThresholdTotal"
+          "function": "check_threshold_total"
         },
         {
           "id": "threshold-message",
           "label": "The message appears only in Threshold.",
-          "function": "checkThresholdMessage"
+          "function": "check_threshold_message"
         },
         {
           "id": "scroll-forward",
           "label": "Scrolling forward updates the chart to match the current section.",
-          "function": "checkScrollForward"
+          "function": "check_scroll_forward"
         },
         {
           "id": "scroll-back",
           "label": "Scrolling backward updates the chart to match the current section.",
-          "function": "checkScrollBack"
+          "function": "check_scroll_back"
         },
         {
           "id": "scroll-category",
           "label": "Scrolling does not reset the selected category.",
-          "function": "checkScrollCategory"
+          "function": "check_scroll_category"
         },
         {
           "id": "scroll-target",
           "label": "Scrolling does not reset the sales target.",
-          "function": "checkScrollTarget"
+          "function": "check_scroll_target"
         },
         {
           "id": "change-category",
           "label": "Changing the category updates the chart without leaving the current section.",
-          "function": "checkChangeCategory"
+          "function": "check_change_category"
         },
         {
           "id": "change-target",
           "label": "Changing the sales target updates the highlights without leaving the current section.",
-          "function": "checkChangeTarget"
+          "function": "check_change_target"
         }
       ]
     }

@@ -76,41 +76,63 @@ function createScalarModel(ast) {
     if (property.type === 'expression') return expression(property.value, resolve);
     throw Error('Unsupported property expression.');
   };
-  const render = (overrides) => {
-    const numbers = [];
+  function render(overrides) {
+    const displays = [];
     const visibleControls = new Set();
     let text = '';
-    const visit = node => {
-      if (node.type === 'textnode') { text += `${node.value} `; return; }
-      if (node.type !== 'component') return;
-      const name = String(node.name).toLowerCase().replace(/-/g, '');
-      if (name === 'conditional' && !evaluate(node.properties?.if, overrides)) return;
-      if (node.properties?.style) throw Error('The task checker cannot verify custom styles; use unstyled built-in components.');
-      if (name === 'range' || name === 'textinput') visibleControls.add(node.id);
-      if (name === 'display' || name === 'dynamic') {
-        const accessed = new Set();
-        const property = name === 'dynamic' && node.properties?.display ? node.properties.display : node.properties?.value || node.properties?.var;
-        const value = evaluate(property, overrides, new Set(), accessed);
-        const format = evaluate(node.properties?.format, overrides) || '0.2f';
-        const rendered = typeof value === 'number' ? formatNumber(format)(value) : String(value);
-        const numeric = Number(rendered.replace(/[$,]/g, ''));
-        if (Number.isFinite(numeric) && rendered !== '') numbers.push({value:numeric, reactive:Object.keys(overrides).some(name => accessed.has(name))});
-        text += `${rendered} `;
-      }
-      if (name === 'switch') {
-        const value = evaluate(node.properties?.value, overrides);
-        let chosen = (node.children || []).find(child => String(child.name).toLowerCase() === 'case' && evaluate(child.properties?.test, overrides) === value);
-        if (!chosen) chosen = (node.children || []).find(child => String(child.name).toLowerCase() === 'default');
-        if (chosen) (chosen.children || []).forEach(visit);
+
+    function visit(node, conditions) {
+      if (node.type === 'textnode') {
+        text += String(node.value) + ' ';
         return;
       }
-      (node.children || []).forEach(visit);
-    };
-    visit(ast);
-    return {numbers,text,visibleControls};
-  };
+      if (node.type !== 'component') return;
+      const name = String(node.name).toLowerCase().replace(/-/g, '');
+      const props = node.properties || {};
+      if (name === 'conditional') {
+        conditions = new Set(conditions);
+        if (!evaluate(props.if, overrides, new Set(), conditions)) return;
+      }
+      if (props.style) throw Error('Custom styles are unsupported.');
+      if (name === 'range' || name === 'textinput') visibleControls.add(node.id);
+      if (name === 'display' || name === 'dynamic') {
+        const direct = new Set();
+        let property = props.value || props.var;
+        if (name === 'dynamic' && props.display) property = props.display;
+        const value = evaluate(property, overrides, new Set(), direct);
+        const format = evaluate(props.format, overrides) || '0.2f';
+        let rendered = String(value);
+        if (typeof value === 'number') rendered = formatNumber(format)(value);
+        const digits = rendered.replace(/[$,]/g, '').trim();
+        const number = Number(digits);
+        const reads = new Set([...direct, ...conditions]);
+        const display = {id: node.id, value: null, reads: [...reads], direct_reads: [...direct]};
+        if (digits && Number.isFinite(number)) display.value = number;
+        displays.push(display);
+        text += rendered + ' ';
+      }
+      if (name === 'switch') {
+        const inputs = new Set(conditions);
+        const value = evaluate(props.value, overrides, new Set(), inputs);
+        let fallback;
+        for (const child of node.children || []) {
+          const kind = String(child.name).toLowerCase();
+          if (kind === 'case' && evaluate(child.properties?.test, overrides) === value) {
+            visit(child, inputs);
+            return;
+          }
+          if (kind === 'default' && !fallback) fallback = child;
+        }
+        if (fallback) visit(fallback, inputs);
+        return;
+      }
+      for (const child of node.children || []) visit(child, conditions);
+    }
+    visit(ast, new Set());
+    return {displays, text, visibleControls};
+  }
   for (const name of definitions.keys()) evaluate({type:'variable',value:name}, {});
-  return {controls, mutable, evaluate, render};
+  return {controls, mutable, definitions, evaluate, render};
 }
 
 module.exports = {createScalarModel};

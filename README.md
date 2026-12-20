@@ -33,8 +33,8 @@ Undo the edit and save to get 13/13 again. A failed check returns exit code 1, w
 | Vega-Lite Hard | `vegalite/hard.json` | `vega-lite-linked-sales-v1` | [27 checks](vegalite/task2_checker.py) |
 | Penrose Easy | `penrose/easy.substance` | `penrose-nested-v1` | [9 checks](penrose/task1_checker.py) |
 | Penrose Hard | `penrose/hard.substance` | `penrose-regions-v1` | [34 checks](penrose/task2_checker.py) |
-| Idyll Easy | `idyll/easy.idyll` | `idyll-calculator-v2` | [20 checks](idyll/task1_checker.cjs) |
-| Idyll Hard | `idyll/hard.idyll` | `idyll-scroll-story-v1` | [41 checks](idyll/task2_checker.cjs) |
+| Idyll Easy | `idyll/easy.idyll` | `idyll-calculator-v2` | [20 checks](idyll/task1_checker.py) |
+| Idyll Hard | `idyll/hard.idyll` | `idyll-scroll-story-v1` | [41 checks](idyll/task2_checker.py) |
 
 See the [task descriptions](TASKS.md). Supply the same source you would paste into CrowdCode. The runner supplies the sales data and Penrose Domain and Style. No server, participant account, API key, other checkout or `.env` file is needed. Keep private work in `my-answers/` or outside the checkout. Git ignores these local copies.
 
@@ -76,7 +76,13 @@ Run the setup command for your OS above. To skip extension installation and wind
 - **One Python test** — Select the workspace `.venv` with **Python: Select Interpreter**. In the Testing sidebar, click Run or Debug next to a case.
 - **Your own answer** — Set a breakpoint in a Python checker, open the saved answer again, select **Python: debug current answer** under Run and Debug, and press F5.
 - **Both outcomes of a criterion** — Select **Python: debug criterion pair**, choose Vega-Lite Easy, and enter `total-books`. Set a breakpoint in [check_books_total](vegalite/task1_checker.py#L58) to watch the checker add each month’s sales. Find other IDs in [criteria.json](criteria.json).
-- **Idyll JavaScript** — Set a breakpoint in the Idyll checker and select **Node: debug one Idyll criterion scenario**. Enter `^easy/controls/pass$` or `^hard/chart-stages/fail$`. Python debugging alone stops in the bridge.
+- **An Idyll check** — In [the calculator checker](idyll/task1_checker.py), put a breakpoint inside `check_total`. Choose **Python: debug criterion pair**, select **Idyll Easy** and enter `reactive-results`. Follow the selected quantity, price and total in the Variables panel. To debug your own answer instead, save the `.idyll` file, make it the active tab and use **Python: debug current answer**.
+
+### How to read an Idyll checker
+
+Start with [the calculator](idyll/task1_checker.py) or [the scrolling story](idyll/task2_checker.py). Each `check_…` function starts with one sentence from the Task Book. The comments explain what to look for. The remaining lines show the checks and the feedback a participant sees. [The Python tests](tests/test_idyll_criteria.py) include a passing and failing example for each sentence.
+
+Python chooses the slider values and scrolling sequence, interprets the displayed results and decides which checks pass. Node.js is still required to compile the article and render the requested states using Idyll expressions. You can debug all 61 grading decisions in Python.
 
 ### Terminal commands
 
@@ -87,7 +93,8 @@ On Windows, replace `.venv/bin/python` with `.\.venv\Scripts\python.exe`. Quote 
 .venv/bin/python scripts/test_criteria.py --list
 .venv/bin/python scripts/test_criteria.py --task penrose-regions-v1 --criterion In-p_0-A --outcome fail
 .venv/bin/python -m unittest discover -s tests
-node tests/idyll_checkers.cjs
+.venv/bin/python scripts/test_criteria.py --task idyll-calculator-v2 --criterion reactive-results
+.venv/bin/python -m unittest discover -s tests -p "test_idyll*.py"
 ```
 
 Omit `--summary` for JSON with the individual checks, messages and hashes. Use `--source -` for standard input. Exit codes are 0 for a passing answer, 1 for a failed answer or compilation, and 2 for an invalid command or unreadable file.

@@ -2,7 +2,6 @@
 import ast
 import json
 from pathlib import Path
-import re
 import unittest
 
 
@@ -10,14 +9,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def criterion_functions(path):
-    source = path.read_text()
-    if path.suffix == ".py":
-        return [(node.name, ast.get_docstring(node)) for node in ast.parse(source).body
-                if isinstance(node, ast.FunctionDef) and node.name.startswith("check_")]
-
-    # Idyll uses one line of JSDoc immediately above each named check.
-    pattern = r"^(?:/\*\* (.*?) \*/\n)?function (check[A-Z]\w*)\("
-    return [(name, doc) for doc, name in re.findall(pattern, source, re.MULTILINE)]
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    checks = []
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef) and node.name.startswith("check_"):
+            checks.append((node.name, ast.get_docstring(node)))
+    return checks
 
 
 class TaskBookTests(unittest.TestCase):
@@ -27,6 +24,26 @@ class TaskBookTests(unittest.TestCase):
         for task in tasks:
             path = ROOT / registry[task["task_id"]]
             with self.subTest(checker=path):
+                self.assertEqual(path.suffix, ".py")
                 expected = [(c["function"], c["label"]) for c in task["criteria"]]
                 self.assertEqual(len({name for name, _ in expected}), len(expected))
                 self.assertEqual(criterion_functions(path), expected)
+
+    def test_idyll_checks_show_the_decision_inside_each_function(self):
+        for filename in ("task1_checker.py", "task2_checker.py"):
+            path = ROOT / "idyll" / filename
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+            for function in tree.body:
+                if not isinstance(function, ast.FunctionDef):
+                    continue
+                if not function.name.startswith("check_"):
+                    continue
+                with self.subTest(file=filename, criterion=function.name):
+                    has_decision = False
+                    for line in ast.walk(function):
+                        if isinstance(line, ast.If):
+                            has_decision = True
+                        if isinstance(line, ast.Return):
+                            self.assertNotIsInstance(line.value, ast.Call)
+                        self.assertNotIsInstance(line, (ast.comprehension, ast.IfExp, ast.Lambda))
+                    self.assertTrue(has_decision, "Show what makes this criterion fail with an explicit if.")

@@ -26,17 +26,6 @@
       "cwd": "${workspaceFolder}",
       "justMyCode": false,
       "console": "integratedTerminal"
-    },
-    {
-      "name": "Node: debug one Idyll criterion scenario",
-      "type": "node",
-      "request": "launch",
-      "runtimeArgs": ["--test", "--test-name-pattern", "${input:idyllCase}"],
-      "program": "${workspaceFolder}/tests/idyll_criteria.cjs",
-      "cwd": "${workspaceFolder}",
-      "console": "integratedTerminal",
-      "autoAttachChildProcesses": true,
-      "skipFiles": ["<node_internals>/**"]
     }
   ],
   "inputs": [
@@ -58,12 +47,6 @@
       "type": "promptString",
       "description": "Exact criterion ID from criteria.json (for example: chart-title)",
       "default": "chart-title"
-    },
-    {
-      "id": "idyllCase",
-      "type": "promptString",
-      "description": "Exact native case regex: ^easy/controls/pass$ or ^hard/chart-stages/fail$",
-      "default": "^easy/controls/pass$"
     }
   ]
 }

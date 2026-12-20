@@ -2,15 +2,10 @@ const {createEvaluator} = require('./idyll_safe_expression.cjs');
 const formatNumber = require('d3-format').format;
 
 const kind = node => String(node.name || '').toLowerCase().replace(/-/g, '');
-const rowKey = row => `${row.month}\u0000${row.category}\u0000${row.sales}`;
-const sameRows = (actual, expected) => Array.isArray(actual) && actual.length === expected.length && actual.every(row => row && typeof row.month === 'string' && typeof row.category === 'string' && Number.isFinite(row.sales)) && actual.map(rowKey).sort().join('\n') === expected.map(rowKey).sort().join('\n');
-const empty = value => value === undefined || Array.isArray(value) && value.length === 0;
-const test = (id, label, passed, message) => ({id, label, passed: Boolean(passed), message: passed ? 'Requirement satisfied.' : message});
 
 function createModel(ast, data) {
   if (!Array.isArray(data) || !data.length || data.length > 100) throw Error('The fixed sales dataset is unavailable.');
   const definitions = new Map();
-  const mutable = new Set();
   const nodes = [];
   let count = 0;
   const collect = (node, ancestors = [], depth = 0) => {
@@ -23,7 +18,6 @@ function createModel(ast, data) {
       if (typeof name !== 'string' || !/^[A-Za-z_$][\w$]*$/.test(name) || ['__proto__', 'prototype', 'constructor', 'Math', 'undefined', 'NaN', 'Infinity'].includes(name) || definitions.has(name)) throw Error('Use unique, ordinary variable and dataset names.');
       if (node.type === 'data' && (name !== 'sales' || node.properties?.source?.type !== 'value' || node.properties.source.value !== 'sales-data.json')) throw Error('Use the supplied sales dataset: [data name:"sales" source:"sales-data.json" /].');
       definitions.set(name, node);
-      if (node.type === 'var') mutable.add(name);
     }
     if (node.type === 'component') nodes.push({node, ancestors});
     if (node.children && !Array.isArray(node.children)) throw Error('Invalid program children.');
@@ -135,7 +129,7 @@ function createModel(ast, data) {
     return {visible, text, read};
   };
 
-  return {state, mutable, nodes};
+  return {state, definitions, nodes};
 }
 
-module.exports = {createModel, kind, sameRows, empty, test};
+module.exports = {createModel, kind};
