@@ -6,28 +6,39 @@ import time
 from http import HTTPStatus
 from pathlib import Path
 
-from vega_task import SALES_DATA
+if __package__:
+    from .penrose.runtime import compile_diagram
+    from .vega_task import SALES_DATA
+else:
+    from penrose.runtime import compile_diagram
+    from vega_task import SALES_DATA
 
 ROOT = Path(__file__).resolve().parent
-RUNTIME_TASKS = {"idyll-playground-v1": "idyll_compile.cjs", "penrose-playground-v1": "penrose_compile.mjs"}
 
 
 def evaluate_runtime(source, task_id):
     started = time.monotonic()
     status = HTTPStatus.OK
     try:
-        completed = subprocess.run(
-            ["node", "--max-old-space-size=256", str(ROOT / "scripts" / RUNTIME_TASKS[task_id])],
-            input=json.dumps({"source": source}), text=True, capture_output=True,
-            cwd=ROOT, timeout=25, check=False,
-        )
-        if completed.returncode:
-            raise RuntimeError("The language runner stopped unexpectedly. Check that its dependencies are installed.")
-        result = json.loads(completed.stdout)
+        if task_id == "penrose-playground-v1":
+            result = compile_diagram(source, ROOT)
+            stderr = result.get("stderr", "")
+        elif task_id == "idyll-playground-v1":
+            completed = subprocess.run(
+                ["node", "--max-old-space-size=256", str(ROOT / "scripts/idyll_compile.cjs")],
+                input=json.dumps({"source": source}), text=True, capture_output=True,
+                cwd=ROOT, timeout=25, check=False,
+            )
+            if completed.returncode:
+                raise RuntimeError("The language runner stopped unexpectedly. Check that its dependencies are installed.")
+            result = json.loads(completed.stdout)
+            stderr = completed.stderr[-8000:]
+        else:
+            raise ValueError("Unknown language runtime.")
         if not isinstance(result, dict) or not isinstance(result.get("ok"), bool):
             raise ValueError("The language runner returned an invalid response.")
-        result["stderr"] = completed.stderr[-8000:]
-        result["exit_code"] = completed.returncode
+        result["stderr"] = stderr
+        result["exit_code"] = 0
     except subprocess.TimeoutExpired:
         status = HTTPStatus.REQUEST_TIMEOUT
         result = {"ok": False, "error": {"type": "Timeout", "message": "Execution exceeded 25 seconds."}}

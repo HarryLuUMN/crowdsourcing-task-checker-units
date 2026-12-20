@@ -1,8 +1,12 @@
 """One pass and one fail test for every public Penrose checker criterion."""
 import unittest
 
-from criteria_support import criterion_case
-from penrose_criteria_support import PenroseCriterionSupport
+if __package__:
+    from .criteria_support import criterion_case
+    from .penrose_criteria_support import PenroseCriterionSupport
+else:
+    from criteria_support import criterion_case
+    from penrose_criteria_support import PenroseCriterionSupport
 
 
 class EasyPenroseCriteria(PenroseCriterionSupport, unittest.TestCase):

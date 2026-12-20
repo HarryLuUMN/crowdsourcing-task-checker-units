@@ -2,10 +2,8 @@
 import copy
 import importlib
 import importlib.util
-import json
 import os
 from pathlib import Path
-import subprocess
 import sys
 import unittest
 
@@ -22,16 +20,11 @@ if PACKAGE not in sys.modules:
 easy_checker = importlib.import_module(f"{PACKAGE}.penrose.task1_checker")
 hard_checker = importlib.import_module(f"{PACKAGE}.penrose.task2_checker")
 
+runtime = importlib.import_module(f"{PACKAGE}.penrose.runtime")
+
 
 def compile_diagram(source):
-    child = subprocess.run(
-        ["node", str(PLATFORM / "scripts/penrose_compile.mjs")],
-        input=json.dumps({"source": source}), cwd=PLATFORM, text=True,
-        capture_output=True, timeout=30, check=False,
-    )
-    if child.returncode:
-        raise AssertionError(child.stderr)
-    result = json.loads(child.stdout)
+    result = runtime.compile_diagram(source, PLATFORM)
     if not result.get("ok"):
         raise AssertionError(result.get("error"))
     return result

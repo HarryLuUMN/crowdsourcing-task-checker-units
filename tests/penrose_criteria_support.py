@@ -2,10 +2,8 @@
 import copy
 import importlib
 import importlib.util
-import json
 import os
 from pathlib import Path
-import subprocess
 import sys
 
 
@@ -32,14 +30,8 @@ class PenroseCriterionSupport:
     def setUpClass(cls):
         super().setUpClass()
         cls.baseline_source = (FIXTURES / cls.fixture_name).read_text()
-        child = subprocess.run(
-            ["node", str(PLATFORM / "scripts/penrose_compile.mjs")],
-            input=json.dumps({"source": cls.baseline_source}), cwd=PLATFORM,
-            text=True, capture_output=True, timeout=30, check=False,
-        )
-        if child.returncode:
-            raise RuntimeError(child.stderr or child.stdout)
-        cls.baseline_result = json.loads(child.stdout)
+        runtime = load_checker("runtime")
+        cls.baseline_result = runtime.compile_diagram(cls.baseline_source, PLATFORM)
         if cls.baseline_result.get("ok") is not True:
             raise RuntimeError(cls.baseline_result.get("error"))
         cls.checker = load_checker(cls.checker_module)

@@ -26,9 +26,11 @@ def check_source(task_id, source, platform=None):
         if task["dsl"] == "vegalite":
             from vega_task import evaluate_vega_runtime
             result = evaluate_vega_runtime(source)
+        elif task["dsl"] == "penrose":
+            penrose = _load_checker("penrose/runtime.py")
+            result = penrose.compile_diagram(source, platform)
         else:
-            script = "idyll_compile.cjs" if task["dsl"] == "idyll" else "penrose_compile.mjs"
-            result = _node(platform / "scripts" / script, {"source": source}, platform)
+            result = _node(platform / "scripts/idyll_compile.cjs", {"source": source}, platform)
         compiled = isinstance(result, dict) and result.get("ok") is True
         output = check_task(task_id, result, source=source, platform=platform)
     except CHECK_ERRORS as error:

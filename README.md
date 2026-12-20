@@ -92,6 +92,14 @@ For [Easy](vegalite/task1_checker.py), try the Books total example above. For [H
 
 To follow a slider change from the beginning, start in `plan_interactions` in [runtime.py](vegalite/runtime.py). Python chooses the prices and month ranges, [reads the rendered bars and points](vegalite/scene.py) and evaluates all 40 criteria. Node.js runs the bundled Vega-Lite and Vega libraries to draw the charts and replay those changes.
 
+### How to debug a Penrose diagram
+
+Set a breakpoint in `check_classroom_inside_grade` in [Easy](penrose/task1_checker.py) or `check_where` in [Hard](penrose/task2_checker.py). Open the matching `.substance` file under `my-answers/penrose/`, select **Python: debug current answer**, press F5 and choose the matching Penrose task.
+
+To trace a Hard answer, step through `read_indexed_rules` in [source_evidence.py](penrose/source_evidence.py). Watch which students each rule creates and which relationships survive its `where` condition. For example, the sample rule about students outside Music Club produces two names, `p_0` and `p_3`.
+
+Python [reads the diagram](penrose/runtime.py) and evaluates all 43 criteria. Node.js calls the Penrose library to parse and compile the program, solve the layout and render the SVG.
+
 ### Terminal commands
 
 On Windows, replace `.venv/bin/python` with `.\.venv\Scripts\python.exe`. Quote file paths that contain spaces.

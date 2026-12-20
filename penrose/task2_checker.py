@@ -1,10 +1,8 @@
 """Check the school, clubs and students in Task 2 against the drawing and original source."""
-import json
-from pathlib import Path
-import subprocess
 
 from ..shared.results import make_test, summarize
 from .evidence import Diagram, TOLERANCE, predicate_set, valid_evidence
+from .runtime import inspect_source
 
 
 CIRCLES = ("U", "A", "B", "C")
@@ -772,35 +770,6 @@ def check_where(indexed):
     return feedback
 
 
-def _source_evidence(source, platform):
-    # Source is data for the trusted compiler, never executable JavaScript.
-    # These bounds also contain attempted enormous index expansions.
-    if not isinstance(source, str) or not source.strip() or len(source) > 100000:
-        return {"ok": False, "error": "Provide the compiled Substance source."}
-    checker_file = Path(__file__)
-    parser = checker_file.with_name("source_evidence.mjs")
-    if platform:
-        platform_folder = Path(platform)
-        root = platform_folder.resolve()
-    else:
-        absolute_checker_file = checker_file.resolve()
-        root = absolute_checker_file.parents[1]
-
-    try:
-        parser_input = json.dumps({"source": source, "platform": str(root)})
-        completed = subprocess.run(
-            ["node", "--max-old-space-size=128", str(parser)],
-            input=parser_input,
-            text=True, capture_output=True, timeout=10, check=False,
-        )
-        if completed.returncode or len(completed.stdout) > 4000000:
-            return {"ok": False, "error": "The bounded Substance parser could not finish."}
-        parsed = json.loads(completed.stdout)
-        return parsed
-    except (OSError, ValueError, subprocess.TimeoutExpired):
-        return {"ok": False, "error": "The bounded Substance parser could not finish."}
-
-
 def check(result, task_id, *, source=None, platform=None):
     compiled = check_compiled(result)
     tests = [compiled]
@@ -893,7 +862,7 @@ def check(result, task_id, *, source=None, platform=None):
         return summary
 
     tests.append(check_consistent_relations(diagram))
-    parsed = _source_evidence(source, platform)
+    parsed = inspect_source(source, platform)
     source_matches = True
     if parsed.get("ok") is not True:
         source_matches = False
