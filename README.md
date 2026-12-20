@@ -84,6 +84,12 @@ Start with [the calculator](idyll/task1_checker.py) or [the scrolling story](idy
 
 Python chooses the slider values and scrolling sequence, interprets the displayed results and decides which checks pass. Node.js is still required to compile the article and render the requested states using Idyll expressions. You can debug all 61 grading decisions in Python.
 
+### How to debug a Vega-Lite chart
+
+For [Easy](vegalite/task1_checker.py), try the Books total example above. For [Hard](vegalite/task2_checker.py), set a breakpoint inside `check_tooltip`. Open `my-answers/vegalite/hard.json`, choose **Python: debug current answer**, press F5 and select **Vega-Lite Hard**. Look at the selected months, the price threshold and the amount shown on each bar.
+
+To follow a slider change from the beginning, start in `plan_interactions` in [runtime.py](vegalite/runtime.py). Python chooses the prices and month ranges, [reads the rendered bars and points](vegalite/scene.py) and evaluates all 40 criteria. Node.js runs the bundled Vega-Lite and Vega libraries to draw the charts and replay those changes.
+
 ### Terminal commands
 
 On Windows, replace `.venv/bin/python` with `.\.venv\Scripts\python.exe`. Quote file paths that contain spaces.
