@@ -80,6 +80,8 @@ Run the setup command for your OS above. To skip extension installation and wind
 
 ### How to read an Idyll checker
 
+For a first run, open the checker and set a breakpoint inside `check_total` (Easy) or `check_highlight_total` (Hard). In **Run and Debug**, choose **Python: debug Idyll Easy example** or **Python: debug Idyll Hard example** and press F5. These shortcuts use your saved copies under `my-answers/idyll/`. You can keep the Python file open. Press F10 to step through the calculation.
+
 Start with [the calculator](idyll/task1_checker.py) or [the scrolling story](idyll/task2_checker.py). Each `check_…` function starts with one sentence from the Task Book. The comments explain what to look for. The remaining lines show the checks and the feedback a participant sees. [The Python tests](tests/test_idyll_criteria.py) include a passing and failing example for each sentence.
 
 Python chooses the slider values and scrolling sequence, interprets the displayed results and decides which checks pass. Node.js is still required to compile the article and render the requested states using Idyll expressions. You can debug all 61 grading decisions in Python.

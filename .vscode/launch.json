@@ -11,6 +11,24 @@
       "console": "integratedTerminal"
     },
     {
+      "name": "Python: debug Idyll Easy example",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_checker.py",
+      "args": ["--task-id", "idyll-calculator-v2", "--source", "${workspaceFolder}/my-answers/idyll/easy.idyll", "--summary"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Python: debug Idyll Hard example",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_checker.py",
+      "args": ["--task-id", "idyll-scroll-story-v1", "--source", "${workspaceFolder}/my-answers/idyll/hard.idyll", "--summary"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
       "name": "Python: debug selected Test Explorer case",
       "type": "debugpy",
       "request": "launch",
